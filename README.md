@@ -2,7 +2,7 @@
 
 ![Study Hub](site/assets/og.png)
 
-**[Website](https://studyhub-nihal.netlify.app/)** · **[Download for Mac](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Mac.dmg)** · **[Download for Windows](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Windows-Setup.exe)** · **[Try it in your browser](https://studyhub-nihal.netlify.app/app/)**
+**[Website](https://studyhub-n.netlify.app/)** · **[Download for Mac](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Mac.dmg)** · **[Download for Windows](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Windows-Setup.exe)** · **[Try it in your browser](https://studyhub-n.netlify.app/app/)**
 
 A minimalist, deeply customizable second-monitor study hub. It's a desktop app for Mac and Windows, built the same way as LyricWall, and it has **LyricWall built in**.
 
