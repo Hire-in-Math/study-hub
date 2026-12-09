@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' blob: mediastream:" />
+  <title>LyricWall</title>
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-lyrics">
+  <!-- Background -->
+  <div id="bg" class="bg"></div>
+  <div class="bg-dim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <!-- RGB edge lights -->
+  <canvas id="lightsGlow" class="lights glow"></canvas>
+  <canvas id="lightsLine" class="lights line"></canvas>
+  <canvas id="vfx" class="vfx"></canvas>
+
+  <div class="drag-bar"></div>
+
+  <!-- Setup screen -->
+  <section id="setup" class="hidden">
+    <div class="setup-card">
+      <img class="setup-logo" src="icon.png" alt="" />
+      <h1>Welcome to LyricWall</h1>
+      <div id="setupChoose">
+        <p class="setup-sub">Where do you play your music?</p>
+        <button class="source-opt" data-source="local">
+          <b>On this computer</b>
+          <span>Apple Music or the Spotify app, free or Premium. Nothing to set up.</span>
+        </button>
+        <button class="source-opt" data-source="spotify">
+          <b>Spotify on any device</b>
+          <span>Follows your phone, speakers or another computer. Needs Spotify Premium and a 2-minute setup.</span>
+        </button>
+        <p class="setup-foot">You can switch anytime in Settings.</p>
+      </div>
+      <div id="setupSpotify">
+      <button class="link setup-back" id="setupBack" type="button">← Other options</button>
+      <p id="setupMsg" class="setup-sub">Connect your Spotify in about 2 minutes. You only do this once.</p>
+      <div class="setup-note">Spotify requires <b>Spotify Premium</b> for apps like this, and each person makes their own free Spotify developer app.</div>
+      <ol class="setup-steps">
+        <li><b>Open the Spotify Developer Dashboard</b> and log in with your Spotify account.
+          <button class="mini" data-open="https://developer.spotify.com/dashboard">Open dashboard ↗</button></li>
+        <li><b>Click “Create app.”</b> Name and description can be anything (e.g. “LyricWall”).</li>
+        <li><b>Paste this as the Redirect URI</b>, then click Add:
+          <span class="copy-row"><code id="redir">http://127.0.0.1:8888/callback</code><button class="mini" id="copyRedir">Copy</button></span></li>
+        <li><b>Tick “Web API”</b>, agree to the terms, and click Save.</li>
+        <li><b>Copy the Client ID</b> from your app’s page and paste it here:</li>
+      </ol>
+      <div class="id-row">
+        <input id="clientId" placeholder="Paste your Client ID" spellcheck="false" autocomplete="off" />
+        <button id="pasteId" class="paste-btn" type="button">Paste</button>
+      </div>
+      <button id="connect">Connect Spotify</button>
+      <p id="setupErr" class="err"></p>
+      <button class="link" data-open="https://lyricwall-app.netlify.app/setup.html">Need help? Open the full setup guide ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="stage">
+    <div class="view view-lyrics"><div id="lyrics" class="lyrics"></div></div>
+
+    <div class="view view-cover">
+      <div class="art-stack pulse"><img class="cover-img art-src" alt="" /></div>
+    </div>
+
+    <div class="view view-vinyl">
+      <div class="art-stack round pulse">
+        <div id="record" class="record">
+          <img class="label art-src" alt="" />
+          <div class="spindle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="idle" class="idle hidden">
+      <img class="idle-logo" src="icon.png" alt="" />
+      <div id="idleClock" class="idle-clock"></div>
+      <div id="idleDate" class="idle-date"></div>
+      <p id="idleText">Play something on Spotify</p>
+      <button id="idleFix" class="idle-fix" type="button" hidden>Open System Settings</button>
+    </div>
+
+    <div id="player" class="player hidden">
+      <img class="p-art art-src" alt="" />
+      <div class="p-main">
+        <div class="p-text">
+          <div id="title" class="p-title"></div>
+          <div id="artist" class="p-artist"></div>
+          <div id="device" class="p-device"></div>
+        </div>
+        <div class="p-progress">
+          <span id="tCur">0:00</span>
+          <div class="bar"><div id="barFill"></div></div>
+          <span id="tDur">0:00</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button data-act="previous" title="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="playBtn" data-act="toggle" class="play" title="Play/Pause">
+          <svg id="icoPlay" viewBox="0 0 24 24" class="hidden"><path d="M7 4v16l13-8z"/></svg>
+          <svg id="icoPause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button data-act="next" title="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <div id="artLyric" class="art-lyric"></div>
+    </div>
+
+    <nav id="modes" class="modes">
+      <button data-mode="lyrics">Lyrics</button>
+      <button data-mode="cover">Cover</button>
+      <button data-mode="vinyl">Vinyl</button>
+      <span class="sep"></span>
+      <button id="beatBtn" title="React to the music's beat">♪ Beat</button>
+      <button id="helpBtn" class="gear" title="Keyboard shortcuts (?)">?</button>
+      <button id="gear" class="gear" title="Settings (S)">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7zm7.4-2.5a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.4z"/></svg>
+      </button>
+    </nav>
+
+    <div class="hint">Press ? for keyboard shortcuts</div>
+    <div id="toast" class="toast"></div>
+  </main>
+
+  <!-- Settings drawer -->
+  <aside id="settings" class="settings">
+    <header><h2>Settings</h2><button id="settingsClose" class="x">×</button></header>
+    <div id="settingsBody" class="settings-body"></div>
+  </aside>
+
+  <div id="help" class="help" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="help-card">
+      <h2>Keyboard shortcuts</h2>
+      <dl>
+        <dt>Space</dt><dd>Play / pause</dd>
+        <dt>← →</dt><dd>Previous / next song</dd>
+        <dt>↑ ↓</dt><dd>Spotify volume</dd>
+        <dt>M</dt><dd>Lyrics, Cover, Vinyl</dd>
+        <dt>L</dt><dd>Next lyric style (Shift+L goes back)</dd>
+        <dt>E</dt><dd>Next light effect</dd>
+        <dt>C</dt><dd>Next light colors</dd>
+        <dt>B</dt><dd>Beat reaction on / off</dd>
+        <dt>[ ]</dt><dd>Lyrics early / late for this song</dd>
+        <dt>F</dt><dd>Fullscreen (Esc to leave)</dd>
+        <dt>T</dt><dd>Always on top</dd>
+        <dt>S</dt><dd>Settings</dd>
+        <dt>?</dt><dd>This list</dd>
+      </dl>
+      <p>Click the progress bar to jump anywhere in the song.</p>
+    </div>
+  </div>
+  <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+  <div id="nowPill" class="now-pill" aria-hidden="true"><img alt="" /><div><b></b><span></span></div></div>
+  <div id="updBanner" class="upd-banner" role="status"><span class="ub-text"></span><button class="ub-btn"></button><button class="ub-x" aria-label="Dismiss">×</button></div>
+
+  <script src="anime.umd.min.js"></script>
+  <script src="settings.js"></script>
+  <script src="lights.js"></script>
+  <script src="fx.js"></script>
+  <script src="views.js"></script>
+  <script src="views-more.js"></script>
+  <script src="vfx.js"></script>
+  <script src="dual.js"></script>
+  <script src="vibe.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Netlify: builds the live demo into site/app and serves the landing page from /site
+[build]
+  publish = "site"
+  command = "npm install && npm run build:site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Hub</title>
+  <meta name="description" content="Study Hub turns your second monitor into a cozy, customizable study space: focus timer, tasks, synced lyrics, pixel pets and live wallpapers. Free for Mac and Windows, with LyricWall built in." />
+  <meta property="og:title" content="Study Hub" />
+  <meta property="og:description" content="Your second monitor, but cozy. Free for Mac and Windows." />
+  <meta property="og:image" content="https://studyhub-app.netlify.app/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+</head>
+<body class="home">
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30" />Study Hub</a>
+    <nav>
+      <a href="setup.html">Setup guide</a>
+      <a href="#faq">FAQ</a>
+      <a href="app/" target="_blank" rel="noopener">Try in browser</a>
+      <a class="repo-link" href="#" data-repo>GitHub</a>
+    </nav>
+  </header>
+
+  <!-- 1. Intro: the icon draws itself and the cat lands on the monitor -->
+  <section class="intro" id="top">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-logo">{{LOGO1}}</div>
+    <div class="wordmark-wrap"><h1 class="wordmark" aria-label="Study Hub">Study Hub</h1></div>
+    <p class="tagline" id="tagline">Your second monitor, but cozy.</p>
+    <div class="cta intro-cta">
+      <a class="bubble-btn sent" data-dl="primary" href="#download">Download for Mac</a>
+      <a class="bubble-btn received" data-dl="secondary" href="#download">Download for Windows</a>
+    </div>
+    <p class="fineprint intro-fine">Free. Mac and Windows. LyricWall built in.</p>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- 2. Layouts: click one and the real app on the monitor changes -->
+  <section class="styles-sec" id="layouts" aria-label="Layouts">
+    <div class="styles-grid">
+      <div class="styles-text">
+        <h2 class="split">Pick a vibe.</h2>
+        <p class="styles-copy">That's the real app on the screen. Click a layout and watch it rearrange.</p>
+        <div class="chips looks" role="radiogroup" aria-label="Layout">
+          <button role="radio" aria-checked="true" data-scene="lofi">Lo-fi Night</button>
+          <button role="radio" aria-checked="false" data-scene="catroom">Cat Room</button>
+          <button role="radio" aria-checked="false" data-scene="zen">Zen</button>
+          <button role="radio" aria-checked="false" data-scene="dots">Dot Matrix</button>
+          <button role="radio" aria-checked="false" data-scene="stage">Music Stage</button>
+          <button role="radio" aria-checked="false" data-scene="cafe">Rainy Café</button>
+          <button role="radio" aria-checked="false" data-scene="pixel">Pixel Pals</button>
+          <button role="radio" aria-checked="false" data-scene="neon">Neon Arcade</button>
+          <button role="radio" aria-checked="false" data-scene="terminal">Terminal</button>
+          <button role="radio" aria-checked="false" data-scene="exam">Exam Cram</button>
+          <button role="radio" aria-checked="false" data-scene="editorial">Editorial</button>
+          <button role="radio" aria-checked="false" data-scene="command">Command Center</button>
+        </div>
+        <p class="effect-desc look-desc" id="lookDesc" aria-live="polite"></p>
+        <p class="more-styles">Or build your own: drag widgets anywhere on screen, lock them in place, swap between 24 fonts, turn card borders off, and save as many layouts as you like.</p>
+      </div>
+      <figure class="monitor-wrap">
+        <div class="wall-light" aria-hidden="true"></div>
+        <div class="monitor">
+          <div class="screen" id="screen">
+            <iframe id="demo" title="Study Hub live demo" src="app/index.html?embed=1&scene=lofi" tabindex="-1"></iframe>
+          </div>
+        </div>
+        <div class="stand" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Pets -->
+  <section class="lights pets-sec" id="pets">
+    <div class="parade" id="parade" aria-hidden="true">{{PARADE}}</div>
+    <div class="lights-inner">
+      <div class="lights-grid">
+        <div class="lights-text">
+          <h2 class="split">A study buddy that actually studies with you.</h2>
+          <p class="lights-copy">It naps while your focus timer runs, stretches when the break starts, bops to your music and celebrates when you finish. Pick one and try it.</p>
+          <div class="picker">
+            <p class="picker-label" id="petLabel">Pet</p>
+            <div class="chips pets" role="radiogroup" aria-labelledby="petLabel">
+              <button role="radio" aria-checked="true" data-pet="cat">Cat</button>
+              <button role="radio" aria-checked="false" data-pet="dog">Dog</button>
+              <button role="radio" aria-checked="false" data-pet="bunny">Bunny</button>
+              <button role="radio" aria-checked="false" data-pet="frog">Frog</button>
+              <button role="radio" aria-checked="false" data-pet="duck">Duck</button>
+              <button role="radio" aria-checked="false" data-pet="ghost">Ghost</button>
+            </div>
+            <p class="picker-label" id="coatLabel">Colour</p>
+            <div class="chips coats" id="coats" role="radiogroup" aria-labelledby="coatLabel"></div>
+            <p class="picker-label" id="doLabel">Make it</p>
+            <div class="chips acts" role="group" aria-labelledby="doLabel">
+              <button data-act="focus">Nap (start focus)</button>
+              <button data-act="celebrate">Celebrate</button>
+              <button data-act="drink">Sip water</button>
+              <button data-act="love">Get pets</button>
+            </div>
+            <p class="effect-desc" id="petDesc" aria-live="polite">Mochi is chilling in the Cat Room. Try a button.</p>
+          </div>
+        </div>
+        <figure class="mini-monitor">
+          <div class="screen mini" id="petScreen">
+            <iframe id="petDemo" title="Pet preview" loading="lazy" tabindex="-1" src="app/index.html?embed=1&scene=catroom"></iframe>
+          </div>
+          <figcaption>Live preview of the Cat Room layout. Pets can roam your wallpaper or live in a widget.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LyricWall inside -->
+  <section class="lights lw-sec" id="lyricwall">
+    <svg class="waves" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="wg" x1="0" x2="1600" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb48f"/><stop offset=".5" stop-color="#ff8fab"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient></defs>
+      <path d="M0 60 L560 60 C680 60 720 10 800 10 C880 10 920 60 1040 60 L1600 60"/>
+      <path d="M0 130 L560 130 C680 130 720 80 800 80 C880 80 920 130 1040 130 L1600 130"/>
+      <path d="M0 200 L560 200 C680 200 720 150 800 150 C880 150 920 200 1040 200 L1600 200"/>
+    </svg>
+    <div class="lights-inner">
+      <div class="lights-grid">
+        <div class="lights-text">
+          <h2 class="split">LyricWall, built right in.</h2>
+          <p class="lights-copy">The music widget shows synced lyrics for whatever's playing in Spotify or Apple Music, with play, pause and skip. Press <kbd>L</kbd> and the full LyricWall app opens inside Study Hub, with every lyric style and light effect.</p>
+          <div class="chips views" role="radiogroup" aria-label="Screen">
+            <button role="radio" aria-checked="true" data-view="hub">Study Hub</button>
+            <button role="radio" aria-checked="false" data-view="lw">Press L: LyricWall</button>
+          </div>
+          <p class="effect-desc"><a href="https://lyricwall-app.netlify.app/" target="_blank" rel="noopener">Want LyricWall on its own? It's free too.</a></p>
+        </div>
+        <figure class="mini-monitor">
+          <div class="screen mini swap" id="lwScreen" data-view="hub">
+            <iframe id="hubFrame" title="Study Hub with the LyricWall widget" loading="lazy" tabindex="-1" src="app/index.html?embed=1&scene=stage"></iframe>
+            <iframe id="lwFrame" title="LyricWall" loading="lazy" tabindex="-1" src="https://lyricwall-app.netlify.app/app/index.html?embed=1&mode=lyrics&t=5&lyrics.style=chat&lights.colors=sunset&lights.style=flow"></iframe>
+          </div>
+          <figcaption>Demo song with original lyrics. In the app, it's whatever you're playing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Features -->
+  <section class="features pad">
+    <h2 class="split">Made to live on your second screen.</h2>
+    <div class="feature-list">
+      <article><h3>13 layouts, plus your own</h3><p>Minimal Zen, a cozy Cat Room, a cluttered Command Center and more. Save your own setups with a name and switch between them in a click. Your tasks and notes never get wiped.</p></article>
+      <article><h3>Put widgets anywhere</h3><p>Snap into a bento grid, or drag widgets anywhere on screen with alignment guides, resize them freely and lock them in place.</p></article>
+      <article><h3>Make it yours</h3><p>24 built-in fonts, glass, solid or no cards, borders on or off, any accent colour, and per-widget overrides for all of it.</p></article>
+      <article><h3>Focus timer that feels good</h3><p>Pomodoro ring with sessions and breaks, plus rain, lo-fi and café sounds made right in the app. Your pet reacts to every phase.</p></article>
+      <article><h3>Live wallpapers</h3><p>A pixel-art cozy room, a retro sunset, a lo-fi night city, rain on glass, or your own photos and looping videos.</p></article>
+      <article><h3>Built for a second monitor</h3><p>Pick which display it opens on, go fullscreen, and the header and dock fade away when your mouse is still. Clock, tasks, habits, countdowns, world clock and focus stats included.</p></article>
+    </div>
+  </section>
+
+  <!-- 6. Download + steps -->
+  <section class="download pad" id="download">
+    <h2 class="split">Running in three steps.</h2>
+    <div class="steps-wrap">
+      <svg class="steps-line" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0 L2 1000"/></svg>
+      <ol class="steps">
+        <li>
+          <h3>Download and install</h3>
+          <p>The first time you open it, your computer warns you that it's from an unknown developer. The setup guide shows how to get past that in two clicks.</p>
+          <div class="dl-row">
+            <a class="bubble-btn sent" data-dl="mac" href="#">Download for Mac</a>
+            <a class="bubble-btn sent" data-dl="win" href="#">Download for Windows</a>
+          </div>
+          <p class="dl-meta">macOS 12 or newer (Apple Silicon and Intel). Windows 10 or 11. Or <a href="app/" target="_blank" rel="noopener">use it in your browser</a>.</p>
+        </li>
+        <li>
+          <h3>Put it on your second screen</h3>
+          <p>Open Customize and click the display you want. Study Hub moves there in fullscreen and opens there every time after.</p>
+        </li>
+        <li>
+          <h3>Pick a layout and press Space</h3>
+          <p>Press S for layouts, E to edit, Space to start the focus timer and L for LyricWall. Play a song and the lyrics show up.</p>
+        </li>
+      </ol>
+    </div>
+    <a class="guide-link" href="setup.html">Read the full setup guide</a>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="faq pad" id="faq">
+    <h2 class="split">Questions.</h2>
+    <details><summary>Is it really free?</summary><p>Yes. No account, no ads, no tracking. Your layouts and data stay on your computer.</p></details>
+    <details><summary>Do I need LyricWall installed too?</summary><p>No. LyricWall is built into Study Hub. Press L to open it full screen inside the app.</p></details>
+    <details><summary>Do I need Spotify Premium?</summary><p>No. Study Hub follows Apple Music or the Spotify app on your computer, free or Premium. Premium only matters if you want it to follow Spotify playing on another device.</p></details>
+    <details><summary>My Mac says the app "can't be opened" or "could not be verified."</summary><p>Study Hub isn't signed with a paid Apple developer certificate. Open System Settings, go to Privacy &amp; Security, scroll down and click Open Anyway. You only do this once. <a href="setup.html#mac">Step-by-step help</a>.</p></details>
+    <details><summary>Windows says "Windows protected your PC."</summary><p>Click More info, then Run anyway. This shows up for apps from new developers. <a href="setup.html#windows">Step-by-step help</a>.</p></details>
+    <details><summary>Can I use it without installing anything?</summary><p>Yes, <a href="app/" target="_blank" rel="noopener">open it in your browser</a>. Everything works except reading what's playing on your computer, which needs the app.</p></details>
+    <details><summary>How do I move a widget exactly where I want it?</summary><p>Open Customize, set Placement to Anywhere, then press E. Drag widgets anywhere, resize from the edges, hold Alt to skip snapping, and click the padlock to lock one in place.</p></details>
+  </section>
+
+  <!-- 8. Finale -->
+  <section class="finale pad">
+    <div class="finale-logo">{{LOGO2}}</div>
+    <h2 class="split">Make your second screen cozy.</h2>
+    <div class="cta">
+      <a class="bubble-btn sent" data-dl="primary2" href="#download">Download for Mac</a>
+      <a class="bubble-btn received" data-dl="secondary2" href="#download">Download for Windows</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Made by Nihal Hiremath. Not affiliated with Spotify or Apple. Lyrics from LRCLIB.</p>
+    <p><a href="setup.html">Setup guide</a> <a href="https://lyricwall-app.netlify.app/" target="_blank" rel="noopener">LyricWall</a> <a href="#" data-repo>Source code</a></p>
+  </footer>
+
+  <script src="assets/vendor/anime.umd.min.js"></script>
+  <script src="site.js"></script>
+  <script>window.PET_COATS = {{COATS}};</script>
+  <script src="home.js"></script>
+</body>
+</html>

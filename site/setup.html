@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set up Study Hub</title>
+  <meta name="description" content="Install Study Hub on Mac or Windows and put it on your second monitor." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28" />Study Hub</a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="./#faq">FAQ</a>
+      <a href="app/" target="_blank" rel="noopener">Try in browser</a>
+      <a class="repo-link" href="#" data-repo>GitHub</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <h1>Set up Study Hub</h1>
+    <p class="lede">Install the app, move it to your second screen, and pick a layout. No account needed.</p>
+
+    <h2 id="install">Install the app</h2>
+    <div class="os-tabs" role="tablist" aria-label="Your computer">
+      <button role="tab" data-os="mac">Mac</button>
+      <button role="tab" data-os="win">Windows</button>
+    </div>
+
+    <section data-os-panel="mac" id="mac" aria-label="Install on Mac">
+      <ol class="gsteps">
+        <li>
+          <h3>Download Study Hub for Mac</h3>
+          <p>One download works on Apple Silicon and Intel Macs running macOS 12 or newer.</p>
+          <div class="dl-row"><a class="bubble-btn sent" data-dl="mac" href="#">Download for Mac</a></div>
+        </li>
+        <li>
+          <h3>Drag it into Applications</h3>
+          <p>Open the downloaded <b>Study-Hub-Mac.dmg</b> file and drag Study Hub onto the Applications folder.</p>
+        </li>
+        <li>
+          <h3>Open it the first time</h3>
+          <p>Open Study Hub from Applications. Your Mac will say it couldn't verify the app, because it isn't signed with a paid Apple certificate. Click <b>Done</b>, then:</p>
+          <ul>
+            <li>Open <b>System Settings</b> and go to <b>Privacy &amp; Security</b>.</li>
+            <li>Scroll down to the message about Study Hub and click <b>Open Anyway</b>.</li>
+            <li>Enter your password, then click <b>Open</b>.</li>
+          </ul>
+          <p>You only have to do this once.</p>
+          <p class="note">If your Mac says Study Hub “is damaged and can't be opened,” open Terminal, paste this, press Return, and open the app again:</p>
+          <div class="copy"><code>xattr -cr "/Applications/Study Hub.app"</code><button data-copy='xattr -cr "/Applications/Study Hub.app"'>Copy</button></div>
+        </li>
+        <li>
+          <h3>Let it see your music</h3>
+          <p>The first time a song plays, macOS asks to let Study Hub control Spotify or Music. Click <b>OK</b>. That's how the music widget and LyricWall know what's playing.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section data-os-panel="win" id="windows" aria-label="Install on Windows" hidden>
+      <ol class="gsteps">
+        <li>
+          <h3>Download Study Hub for Windows</h3>
+          <p>Works on Windows 10 and 11.</p>
+          <div class="dl-row"><a class="bubble-btn sent" data-dl="win" href="#">Download for Windows</a></div>
+        </li>
+        <li>
+          <h3>Run the installer</h3>
+          <p>Open <b>Study-Hub-Windows-Setup.exe</b>. If Windows says “Windows protected your PC,” click <b>More info</b>, then <b>Run anyway</b>. It installs in a few seconds and adds a desktop shortcut.</p>
+        </li>
+        <li>
+          <h3>Play some music</h3>
+          <p>Study Hub reads Spotify, Apple Music or anything else that shows up in the Windows media controls. Nothing to set up.</p>
+        </li>
+      </ol>
+    </section>
+
+    <h2 id="second-screen">Put it on your second monitor</h2>
+    <ol class="gsteps">
+      <li><h3>Open Customize</h3><p>Click the sliders icon in the top-right corner, or press <kbd>⌘</kbd> <kbd>,</kbd> on Mac (<kbd>Ctrl</kbd> <kbd>,</kbd> on Windows).</p></li>
+      <li><h3>Click your second display</h3><p>Under Desktop app, click the screen you want. Study Hub moves there in fullscreen and opens there every time after. Turn on <b>Open when I log in</b> if you want it there all day.</p></li>
+      <li><h3>Pick a layout</h3><p>Press <kbd>S</kbd> and choose one, or press <kbd>E</kbd> to arrange widgets yourself. Save your setup from the Layouts panel so you can come back to it.</p></li>
+    </ol>
+
+    <h2 id="keys">Keyboard shortcuts</h2>
+    <dl class="trouble">
+      <dt><kbd>Space</kbd></dt><dd>Start or pause the focus timer.</dd>
+      <dt><kbd>E</kbd></dt><dd>Edit layout: drag, resize, lock and remove widgets.</dd>
+      <dt><kbd>A</kbd> / <kbd>S</kbd></dt><dd>Add a widget / open Layouts.</dd>
+      <dt><kbd>L</kbd></dt><dd>Open LyricWall full screen. Press <kbd>⌘</kbd> <kbd>B</kbd> or click “← Study Hub” to come back.</dd>
+      <dt><kbd>F</kbd></dt><dd>Fullscreen.</dd>
+    </dl>
+
+    <h2 id="trouble">If something's off</h2>
+    <dl class="trouble">
+      <dt>The music widget says “Needs permission.”</dt>
+      <dd>Open System Settings › Privacy &amp; Security › Automation, find Study Hub and turn on Spotify and Music. The widget has a button that takes you there.</dd>
+      <dt>A song shows no lyrics.</dt>
+      <dd>Lyrics come from LRCLIB, a free community database. Most popular songs have synced lyrics; some only have plain text or none.</dd>
+      <dt>The lyrics are a little early or late.</dt>
+      <dd>Open the music widget's settings (gear in Edit layout) and move the timing slider.</dd>
+      <dt>I want my old layout back.</dt>
+      <dd>Layouts › My layouts. If you never saved it, pick the closest pre-made layout; your tasks, notes and habits are still there.</dd>
+    </dl>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Nihal Hiremath.</p>
+    <p><a href="./">Home</a> <a href="https://lyricwall-app.netlify.app/" target="_blank" rel="noopener">LyricWall</a> <a href="#" data-repo>Source code</a></p>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
