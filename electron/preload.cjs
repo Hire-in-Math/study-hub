@@ -9,7 +9,7 @@ const listen = (ch) => (fn) => {
 contextBridge.exposeInMainWorld('hub', {
   isApp: true,
   platform: process.platform,
-  // music, through LyricWall's engine
+  // music for the LyricWall widget
   nowPlaying: inv('nowPlaying'),
   lyrics: inv('lyrics'),
   fetchImage: inv('fetchImage'),
@@ -18,8 +18,18 @@ contextBridge.exposeInMainWorld('hub', {
   lwSetSource: inv('lwSetSource'),
   lwLogin: inv('lwLogin'),
   openPrivacy: inv('openPrivacy'),
-  openLyricWall: inv('openLyricWall'),
-  closeLyricWall: inv('closeLyricWall'),
+  // activity from other apps + idle
+  systemIdle: inv('systemIdle'),
+  activity: inv('activity'),
+  onActivity: listen('activity'),
+  onActivityEvent: listen('activityEvent'),
+  activityDismiss: inv('activityDismiss'),
+  activityClear: inv('activityClear'),
+  setWatch: inv('setWatch'),
+  claudeStatus: inv('claudeStatus'),
+  claudeConnect: inv('claudeConnect'),
+  hookSnippet: inv('hookSnippet'),
+  copyText: inv('copyText'),
   // window + displays
   toggleFullscreen: inv('toggleFullscreen'),
   isFullscreen: inv('isFullscreen'),

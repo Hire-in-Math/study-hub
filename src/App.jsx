@@ -8,6 +8,9 @@ import { Dock, Toast, TopBar, toggleFullscreen } from './components/Chrome'
 import { LibraryDrawer, WallpaperDrawer } from './components/Drawers'
 import { LayoutsDrawer, SettingsDrawer } from './components/Panels'
 import { LyricFocus, WidgetSettingsModal } from './components/Overlays'
+import UnsavedPrompt from './components/UnsavedPrompt'
+import IdleScreen, { useIdleMode } from './components/IdleScreen'
+import { useActivityEngine } from './lib/activity'
 import { RoamingPet } from './pets/Pet'
 import { useNowPlayingEngine } from './lib/nowPlaying'
 import { useAmbientBreakRule } from './widgets/Pomodoro'
@@ -38,7 +41,8 @@ function useIdle(delayMs) {
 
 function BackgroundPet() {
   const pb = useStore((s) => s.settings.petBg)
-  if (!pb.enabled) return null
+  const idleMode = useStore((s) => s.idleMode)
+  if (!pb.enabled || idleMode) return null
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0" style={{ height: `${pb.floor * 100}%`, zIndex: pb.layer === 'front' ? 25 : 5 }}>
       <div className="absolute bottom-0 left-[2%] right-[2%]" style={{ height: pb.height }}>
@@ -54,13 +58,16 @@ export default function App() {
   const drawer = useStore((s) => s.drawer)
   const settingsFor = useStore((s) => s.settingsFor)
   const lyricFocus = useStore((s) => s.lyricFocus)
+  const idleMode = useStore((s) => s.idleMode)
   const idle = useIdle(settings.autoHideDelay * 1000)
   const busy = edit || !!drawer || !!settingsFor
-  const chromeVisible = !settings.autoHide || !idle || busy
+  const chromeVisible = !idleMode && (!settings.autoHide || !idle || busy)
   const free = settings.layoutMode === 'free'
 
   useNowPlayingEngine()
   useAmbientBreakRule()
+  useActivityEngine()
+  useIdleMode()
 
   // Landing-page demo: ?scene=… on load, and postMessage to switch layouts, pets, fonts and cards
   useEffect(() => {
@@ -69,6 +76,8 @@ export default function App() {
     const q = new URLSearchParams(window.location.search)
     const scene = q.get('scene')
     if (scene && SCENES[scene]) st.applyScene(scene)
+    if (q.get('lyrics')) st.setLyricFocus(true)
+    if (q.get('idle')) setTimeout(() => useStore.getState().setIdleMode(true), 300)
     st.setSettings({ hideCursor: false, autoHide: false })
     const onMsg = (e) => {
       const d = e.data || {}
@@ -78,9 +87,36 @@ export default function App() {
       else if (d.type === 'sh-poke') s.petPoke(d.what)
       else if (d.type === 'sh-timer') d.run ? s.startTimer() : s.pauseTimer()
       else if (d.type === 'sh-look') s.setSettings(d.settings || {})
+      else if (d.type === 'sh-idle') s.setIdleMode(!!d.on)
+      else if (d.type === 'sh-lyrics') s.setLyricFocus(!!d.on)
+      else if (d.type === 'sh-layout' && d.layout) {
+        // apply a layout file directly (used to preview and photograph layouts for the website)
+        const [id] = s.importLayouts([d.layout])
+        if (id) { s.applyLayout(id); useStore.setState({ savedLayouts: [] }) }
+      }
     }
     window.addEventListener('message', onMsg)
     return () => window.removeEventListener('message', onMsg)
+  }, [])
+
+  // ?layout=slug: "Try it" on the website's layouts page opens that layout here
+  useEffect(() => {
+    if (isEmbed) return
+    const q = new URLSearchParams(window.location.search)
+    const slug = q.get('layout')
+    if (!slug || !/^[a-z0-9-]{1,60}$/.test(slug)) return
+    q.delete('layout')
+    history.replaceState(null, '', window.location.pathname + (q.toString() ? '?' + q : '') + window.location.hash)
+    fetch(`../layouts/${slug}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => {
+        const s = useStore.getState()
+        const list = Array.isArray(j) ? j : j.layouts || []
+        const existing = s.savedLayouts.find((l) => l.name === list[0]?.name)
+        const id = existing?.id || s.importLayouts(list.slice(0, 1))[0]
+        if (id) { s.requestLayout('saved', id); if (!existing) s.showToast(`Added “${list[0].name}” to your layouts`) }
+      })
+      .catch(() => useStore.getState().showToast('Couldn’t load that layout'))
   }, [])
 
   useEffect(() => {
@@ -117,7 +153,12 @@ export default function App() {
       else if (k === 'layouts') s.setDrawer(s.drawer === 'layouts' ? null : 'layouts')
       else if (k === 'settings') s.setDrawer(s.drawer === 'settings' ? null : 'settings')
       else if (k === 'wallpaper') s.setDrawer(s.drawer === 'wallpaper' ? null : 'wallpaper')
-      else if (k === 'lyricwall') s.setLyricFocus(true)
+      else if (k === 'lyrics' || k === 'lyricwall') s.setLyricFocus(true)
+      else if (k === 'idle') s.setIdleMode(!s.idleMode)
+      else if (k === 'playpause' || k === 'next') {
+        const np = s.nowPlaying
+        window.hub?.control?.(k === 'next' ? 'next' : np?.isPlaying ? 'pause' : 'play')
+      }
       else if (k === 'fullscreen') toggleFullscreen()
     }
     const onKey = (e) => {
@@ -131,7 +172,8 @@ export default function App() {
       else if (k === 'a' && !s.lyricFocus) act('library')
       else if (k === 's' && !s.lyricFocus) act('layouts')
       else if (k === 'f') act('fullscreen')
-      else if (k === 'l' && !s.lyricFocus && !s.settingsFor) act('lyricwall')
+      else if (k === 'l' && !s.lyricFocus && !s.settingsFor) act('lyrics')
+      else if (k === 'i' && !s.settingsFor && !s.drawer) act('idle')
       else if (k === 'escape' && s.edit && !s.drawer && !s.settingsFor) s.setEdit(false)
     }
     window.addEventListener('keydown', onKey)
@@ -144,7 +186,7 @@ export default function App() {
       <Wallpaper />
       <BackgroundPet />
       <main
-        className="pointer-events-none absolute inset-0 z-10"
+        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-700 ${idleMode ? 'opacity-0' : ''}`}
         style={
           free
             ? {}
@@ -168,6 +210,8 @@ export default function App() {
       {drawer === 'settings' && <SettingsDrawer />}
       <WidgetSettingsModal />
       <LyricFocus />
+      <IdleScreen />
+      <UnsavedPrompt />
       <Toast />
     </div>
   )

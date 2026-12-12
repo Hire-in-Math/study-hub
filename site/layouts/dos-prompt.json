@@ -1,0 +1,119 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "DOS Prompt",
+      "vibe": "Retro",
+      "desc": "C:\\> blue screen nostalgia with yellow text and solid boxes.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0000a8",
+        "solidColor2": "#000080",
+        "fontUI": "VT323",
+        "fontDisplay": "VT323",
+        "accent": "#ffff55",
+        "columns": 4,
+        "rows": 3,
+        "gap": 8,
+        "radius": 0,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "TODO.TXT"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "README"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    }
+  ]
+}

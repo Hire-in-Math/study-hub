@@ -1,0 +1,78 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Lavender Haze",
+      "vibe": "Aesthetic",
+      "desc": "Purple light, a serif clock and a lilac ghost drifting past.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#c9a7ff",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "lilac",
+          "name": "Haze",
+          "height": 110,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.22,
+            "y": 0.14,
+            "w": 0.56,
+            "h": 0.38
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.54,
+            "w": 0.6,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    }
+  ]
+}

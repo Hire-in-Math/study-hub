@@ -1,0 +1,119 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Mint",
+      "vibe": "Aesthetic",
+      "desc": "Fresh green glass with extra-round corners.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0d1f1a",
+        "solidColor2": "#123a30",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#8ff0c4",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.2,
+        "radius": 32,
+        "gap": 16,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Water",
+            "goal": 8
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "frog",
+            "coat": "pond",
+            "name": "Basil"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

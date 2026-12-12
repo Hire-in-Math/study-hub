@@ -43,6 +43,9 @@ const DEFAULT_SETTINGS = {
   hideCursor: true,
   reduceMotion: false,
   scene: 'lofi',
+  idle: { enabled: true, after: 5, clock: true, music: true, activity: true, stats: true, pet: true, drift: true },
+  watch: [], // apps the Activity widget watches: [{ id, label, match }]
+  notify: true,
 }
 
 export const LOOK_KEYS = Object.keys(DEFAULT_LOOK)
@@ -54,7 +57,6 @@ const DEFAULT_LYRIC = {
   embedUrl: '',
   offsetMs: 0,
   glow: true,
-  fullMode: isApp ? 'lyricwall' : 'builtin', // in the desktop app, L opens the real LyricWall
 }
 
 const DEFAULT_TIMER = {
@@ -82,6 +84,22 @@ const seedStats = () => {
     days[k] = { focusSec: m * 60, sessions: Math.round(m / 25), checkin: m >= 25 }
   })
   return { days, sample: true }
+}
+
+// What makes a layout a layout: look settings, which widgets are shown, where, how big and how styled.
+// The user's own data (tasks, notes, labels, cities) is left out, so typing a task never counts as a change.
+const STYLE_CFG = ['style', 'align', 'h24', 'seconds', 'weather', 'showNext', 'controls', 'showAmbient', 'species', 'coat', 'roam', 'vibe']
+const r3 = (n) => Math.round(n * 1000) / 1000
+export const layoutSignature = (settings, widgets) => {
+  const look = Object.fromEntries(LOOK_KEYS.map((k) => [k, settings[k]]))
+  let vis = widgets.filter((w) => !w.hidden).map((w) => ({
+    t: w.type, s: w.size, st: w.style || null, b: w.border ?? null, a: w.accent || null, f: w.font || null, o: w.opacity ?? null,
+    fr: settings.layoutMode === 'free' && w.free ? [r3(w.free.x), r3(w.free.y), r3(w.free.w), r3(w.free.h)] : null,
+    c: Object.fromEntries(STYLE_CFG.filter((k) => w.config && k in w.config).map((k) => [k, w.config[k]])),
+  }))
+  // in free placement, stacking order isn't part of the layout
+  if (settings.layoutMode === 'free') vis = vis.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))
+  return JSON.stringify({ look, vis })
 }
 
 // style-ish config keys that a scene resets to defaults (so one scene's look doesn't leak into the next)
@@ -132,8 +150,14 @@ export const useStore = create(
       savedLayouts: [],
       timer: DEFAULT_TIMER,
       stats: seedStats(),
+      // the layout the screen started from, and its signature then; anything different is unsaved
+      activeLayout: null, // { kind: 'scene' | 'saved', id, name, sig }
 
       // transient UI state
+      idleMode: false,
+      idleSince: null,
+      activity: { items: [], server: isApp ? 'starting' : 'web' },
+      pendingLayout: null, // { kind, id, name } waiting on the unsaved-changes prompt
       edit: false,
       drawer: null, // 'library' | 'layouts' | 'wallpaper' | 'settings'
       settingsFor: null,
@@ -148,14 +172,10 @@ export const useStore = create(
       setEdit: (edit) => set({ edit }),
       setDrawer: (drawer) => set({ drawer }),
       openWidgetSettings: (id) => set({ settingsFor: id }),
-      setLyricFocus: (lyricFocus) => {
-        const s = get()
-        if (lyricFocus && isApp && s.lyric.fullMode === 'lyricwall') {
-          window.hub.openLyricWall()
-          return
-        }
-        set({ lyricFocus })
-      },
+      setLyricFocus: (lyricFocus) => set({ lyricFocus }),
+      setIdleMode: (idleMode) => set({ idleMode, ...(idleMode ? { idleSince: Date.now(), drawer: null, edit: false, settingsFor: null, lyricFocus: false } : {}) }),
+      setIdle: (patch) => set((s) => ({ settings: { ...s.settings, idle: { ...s.settings.idle, ...patch } } })),
+      setActivity: (activity) => set({ activity }),
       showToast: (msg) => set({ toast: { msg, id: Date.now() } }),
       petPoke: (type) => set({ petEvent: { type, at: Date.now() } }),
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
@@ -209,13 +229,44 @@ export const useStore = create(
           return { widgets, settings: { ...s.settings, layoutMode: mode } }
         }),
 
+      // ---- unsaved layout changes
+      isLayoutDirty: () => {
+        const s = get()
+        if (!s.activeLayout) return false
+        return layoutSignature(s.settings, s.widgets) !== s.activeLayout.sig
+      },
+      markLayoutClean: (kind, id, name) => {
+        const s = get()
+        set({ activeLayout: { kind, id, name, sig: layoutSignature(s.settings, s.widgets) } })
+      },
+      // every layout switch goes through here: asks first when the current setup has unsaved changes
+      requestLayout: (kind, id) => {
+        const s = get()
+        const name = kind === 'scene' ? SCENES[id]?.name : s.savedLayouts.find((l) => l.id === id)?.name
+        if (!name) return
+        if (s.isLayoutDirty()) set({ pendingLayout: { kind, id, name } })
+        else kind === 'scene' ? s.applyScene(id) : s.applyLayout(id)
+      },
+      cancelPendingLayout: () => set({ pendingLayout: null }),
+      resolvePendingLayout: (how, saveName) => {
+        const s = get()
+        const p = s.pendingLayout
+        if (!p) return
+        if (how === 'save') s.saveLayout(saveName)
+        else if (how === 'update' && s.activeLayout?.kind === 'saved') { s.overwriteLayout(s.activeLayout.id); s.showToast(`Updated “${s.activeLayout.name}”`) }
+        set({ pendingLayout: null })
+        p.kind === 'scene' ? get().applyScene(p.id) : get().applyLayout(p.id)
+      },
+
       // ---- pre-made scenes
-      applyScene: (key) =>
+      applyScene: (key) => {
         set((s) => ({
           widgets: sceneWidgets(key, s.widgets),
           settings: { ...s.settings, ...DEFAULT_LOOK, ...SCENES[key].look, scene: key },
           drawer: null,
-        })),
+        }))
+        get().markLayoutClean('scene', key, SCENES[key].name)
+      },
 
       // ---- saved layouts
       saveLayout: (name) => {
@@ -223,39 +274,75 @@ export const useStore = create(
         const look = Object.fromEntries(LOOK_KEYS.map((k) => [k, s.settings[k]]))
         const layout = { id: uid(), name: name || `Layout ${s.savedLayouts.length + 1}`, at: Date.now(), look, widgets: s.widgets }
         set({ savedLayouts: [layout, ...s.savedLayouts] })
+        get().markLayoutClean('saved', layout.id, layout.name)
         s.showToast(`Saved “${layout.name}”`)
         return layout.id
       },
-      overwriteLayout: (id) =>
+      overwriteLayout: (id) => {
         set((s) => {
           const look = Object.fromEntries(LOOK_KEYS.map((k) => [k, s.settings[k]]))
           return { savedLayouts: s.savedLayouts.map((l) => (l.id === id ? { ...l, look, widgets: s.widgets, at: Date.now() } : l)) }
-        }),
-      renameLayout: (id, name) => set((s) => ({ savedLayouts: s.savedLayouts.map((l) => (l.id === id ? { ...l, name } : l)) })),
-      deleteLayout: (id) => set((s) => ({ savedLayouts: s.savedLayouts.filter((l) => l.id !== id) })),
-      applyLayout: (id) =>
+        })
+        const l = get().savedLayouts.find((x) => x.id === id)
+        if (l) get().markLayoutClean('saved', id, l.name)
+      },
+      renameLayout: (id, name) =>
+        set((s) => ({
+          savedLayouts: s.savedLayouts.map((l) => (l.id === id ? { ...l, name } : l)),
+          activeLayout: s.activeLayout?.id === id ? { ...s.activeLayout, name } : s.activeLayout,
+        })),
+      deleteLayout: (id) =>
+        set((s) => ({
+          savedLayouts: s.savedLayouts.filter((l) => l.id !== id),
+          // the screen keeps its widgets; with its layout gone it now counts as unsaved
+          activeLayout: s.activeLayout?.id === id ? { ...s.activeLayout, kind: 'deleted', sig: '' } : s.activeLayout,
+        })),
+      applyLayout: (id) => {
+        const name = get().savedLayouts.find((x) => x.id === id)?.name
+        get()._applyLayout(id)
+        if (name) get().markLayoutClean('saved', id, name)
+      },
+      _applyLayout: (id) =>
         set((s) => {
           const l = s.savedLayouts.find((x) => x.id === id)
           if (!l) return {}
           const cur = new Map(s.widgets.map((w) => [w.id, w]))
-          const ids = new Set(l.widgets.map((w) => w.id))
+          const used = new Set()
+          // a widget the layout knows by id keeps its data; otherwise it takes over the user's own widget
+          // of the same type (so a downloaded layout shows your tasks, not sample ones)
+          l.widgets.forEach((sw) => { if (cur.has(sw.id)) used.add(sw.id) })
           const widgets = l.widgets.map((sw) => {
-            const c = cur.get(sw.id)
+            let c = cur.get(sw.id)
+            if (!c) {
+              c = s.widgets.find((w) => w.type === sw.type && !used.has(w.id) && !l.widgets.some((x) => x.id === w.id))
+              if (c) used.add(c.id)
+            }
             if (!c) return sw
             const config = { ...sw.config }
             DATA_KEYS.forEach((k) => { if (k in c.config) config[k] = c.config[k] })
-            return { ...sw, config }
+            return { ...sw, id: c.id, config }
           })
+          const ids = new Set(widgets.map((w) => w.id))
           const rest = s.widgets.filter((w) => !ids.has(w.id)).map((w) => ({ ...w, hidden: true }))
           return { widgets: [...widgets, ...rest], settings: { ...s.settings, ...DEFAULT_LOOK, ...l.look, scene: null }, drawer: null }
         }),
-      importLayouts: (list) =>
-        set((s) => ({
-          savedLayouts: [
-            ...list.filter((l) => l && Array.isArray(l.widgets) && l.look).map((l) => ({ ...l, id: uid(), at: Date.now() })),
-            ...s.savedLayouts,
-          ],
-        })),
+      // imported layouts get fresh widget ids, so two imports of the same file never share widgets
+      importLayouts: (list) => {
+        const fresh = (list || [])
+          .filter((l) => l && Array.isArray(l.widgets) && l.look)
+          .map((l) => ({
+            id: uid(),
+            name: String(l.name || 'Imported layout').slice(0, 60),
+            vibe: l.vibe,
+            at: Date.now(),
+            look: { ...l.look },
+            widgets: l.widgets
+              .filter((w) => w && DEFAULT_CONFIG[w.type])
+              .map((w) => ({ ...makeWidget(w.type, w.size), ...w, id: uid(), config: { ...DEFAULT_CONFIG[w.type](), ...(w.config || {}) } })),
+          }))
+        set((s) => ({ savedLayouts: [...fresh, ...s.savedLayouts] }))
+        return fresh.map((l) => l.id)
+      },
 
       resetAll: () => {
         Object.keys(DEFAULT_TIMER.ambient).forEach((k) => setAmbient(k, false))
@@ -268,6 +355,7 @@ export const useStore = create(
           drawer: null,
           edit: false,
         })
+        get().markLayoutClean('scene', 'lofi', SCENES.lofi.name)
       },
 
       // ---- stats
@@ -352,6 +440,7 @@ export const useStore = create(
         savedLayouts: s.savedLayouts,
         timer: { ...s.timer, ambient: { rain: false, lofi: false, cafe: false } },
         stats: s.stats,
+        activeLayout: s.activeLayout,
       }),
       migrate: (state) => {
         // v1 -> v2: new widget fields and look settings are filled in by merge()
@@ -361,10 +450,26 @@ export const useStore = create(
       merge: (persisted, current) => ({
         ...current,
         ...persisted,
-        settings: { ...current.settings, ...(persisted?.settings || {}), petBg: { ...current.settings.petBg, ...(persisted?.settings?.petBg || {}) } },
-        lyric: { ...current.lyric, ...(persisted?.lyric || {}) },
+        settings: {
+          ...current.settings,
+          ...(persisted?.settings || {}),
+          petBg: { ...current.settings.petBg, ...(persisted?.settings?.petBg || {}) },
+          idle: { ...current.settings.idle, ...(persisted?.settings?.idle || {}) },
+        },
+        lyric: (({ fullMode, ...l }) => l)({ ...current.lyric, ...(persisted?.lyric || {}) }),
         timer: { ...current.timer, ...(persisted?.timer || {}) },
       }),
     },
   ),
 )
+
+// Setups from before 2.1 (or a first launch) have no baseline yet: take the screen as it is now.
+// If it came from a pre-made layout, compare against that layout as it was, so earlier edits still count.
+if (!useStore.getState().activeLayout) {
+  const s = useStore.getState()
+  const sc = s.settings.scene
+  if (sc && SCENES[sc]) {
+    const sig = layoutSignature({ ...s.settings, ...DEFAULT_LOOK, ...SCENES[sc].look }, sceneWidgets(sc, s.widgets))
+    useStore.setState({ activeLayout: { kind: 'scene', id: sc, name: SCENES[sc].name, sig } })
+  } else s.markLayoutClean('unsaved', null, 'Current setup')
+}

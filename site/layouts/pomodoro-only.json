@@ -1,0 +1,63 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Pomodoro Only",
+      "vibe": "Focus",
+      "desc": "A big timer, your list beside it, and nothing to fiddle with.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#ff8f6b",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 30,
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.14,
+            "y": 0.18,
+            "w": 0.38,
+            "h": 0.62
+          },
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.18,
+            "w": 0.28,
+            "h": 0.62
+          },
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Swiss",
+      "vibe": "Minimal",
+      "desc": "A strict six-column grid, hairline borders and one red.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0b0b0b",
+        "solidColor2": "#111111",
+        "fontUI": "Archivo",
+        "fontDisplay": "Archivo",
+        "accent": "#ff3b30",
+        "columns": 6,
+        "rows": 4,
+        "gap": 8,
+        "radius": 4,
+        "cardStyle": "clear",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked",
+            "h24": true
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

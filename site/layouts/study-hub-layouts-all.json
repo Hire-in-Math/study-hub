@@ -1,0 +1,5988 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Sunday Morning",
+      "vibe": "Chill",
+      "desc": "Latte tones, a slow serif clock and a ginger cat. For the easy days.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1d1612",
+        "solidColor2": "#3a2a1f",
+        "fontUI": "Manrope",
+        "fontDisplay": "Fraunces",
+        "accent": "#f2c49b",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.28,
+        "radius": 26,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "ginger",
+          "name": "Toast",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "caption": "No rush today."
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "icon": "glass",
+            "goal": 2
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Brunch"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rainy Window",
+      "vibe": "Chill",
+      "desc": "Rain on the glass, a quiet clock up top and the song in the corner.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "rain"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#a9c7ff",
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.08,
+            "w": 0.34,
+            "h": 0.22
+          },
+          "config": {
+            "style": "minimal",
+            "weather": true
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.63,
+            "y": 0.74,
+            "w": 0.33,
+            "h": 0.16
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Night Drive",
+      "vibe": "Chill",
+      "desc": "Neon skyline, chat-bubble lyrics and a stacked clock in Orbitron.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Orbitron",
+        "accent": "#ff6ad5",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.12,
+            "w": 0.2,
+            "h": 0.56
+          },
+          "config": {
+            "style": "stacked",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.58,
+            "y": 0.3,
+            "w": 0.37,
+            "h": 0.5
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ocean Breeze",
+      "vibe": "Chill",
+      "desc": "Deep teal and seafoam, with world clocks for friends far away.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#06202a",
+        "solidColor2": "#0d3b4a",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#7fe7dc",
+        "columns": 5,
+        "rows": 3,
+        "cardOpacity": 0.22,
+        "radius": 24,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Water",
+            "icon": "glass",
+            "goal": 8
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "duck",
+            "coat": "mint",
+            "name": "Bubbles"
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Beach day"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Slow Evening",
+      "vibe": "Chill",
+      "desc": "A pixel sunset, a centered serif clock and a duck vibing to your music.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Playfair Display",
+        "accent": "#ffd0a1",
+        "dim": 0.05,
+        "petBg": {
+          "enabled": true,
+          "species": "duck",
+          "coat": "sunny",
+          "name": "Sunny",
+          "height": 110,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.25,
+            "y": 0.12,
+            "w": 0.5,
+            "h": 0.32
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.46,
+            "w": 0.6,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lazy Cat",
+      "vibe": "Chill",
+      "desc": "A big black cat owns the room. You get a tiny clock and the song.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "black",
+          "name": "Shadow",
+          "height": 175,
+          "floor": 0.96,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.04,
+            "y": 0.06,
+            "w": 0.18,
+            "h": 0.16
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": false,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.66,
+            "y": 0.07,
+            "w": 0.3,
+            "h": 0.16
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud Nine",
+      "vibe": "Chill",
+      "desc": "Periwinkle haze, handwritten type and a little lilac ghost floating by.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1b1f3a",
+        "solidColor2": "#3b3f73",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Outfit",
+        "fontDisplay": "Caveat",
+        "accent": "#c7d2ff",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "lilac",
+          "name": "Boo",
+          "height": 110,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.07,
+            "y": 0.14,
+            "w": 0.42,
+            "h": 0.42
+          },
+          "config": {
+            "style": "minimal",
+            "caption": "head in the clouds"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.16,
+            "w": 0.3,
+            "h": 0.22
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.42,
+            "w": 0.3,
+            "h": 0.16
+          },
+          "config": {
+            "style": "card"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tea Time",
+      "vibe": "Chill",
+      "desc": "Matcha greens and a gentle timer. Tea counter included.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#16201a",
+        "solidColor2": "#2b3a2c",
+        "fontUI": "Manrope",
+        "fontDisplay": "Fraunces",
+        "accent": "#b8e0a8",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.25,
+        "radius": 22,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Cups of tea",
+            "icon": "glass",
+            "goal": 3
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Moonlight",
+      "vibe": "Chill",
+      "desc": "Midnight blue, a ghost on patrol and just the essentials.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#070b1c",
+        "solidColor2": "#141c3d",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#dbe4ff",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "boo",
+          "name": "Luna",
+          "height": 100,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.62,
+            "w": 0.4,
+            "h": 0.24
+          },
+          "config": {
+            "style": "minimal",
+            "weather": true
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.68,
+            "w": 0.33,
+            "h": 0.14
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Just Time",
+      "vibe": "Minimal",
+      "desc": "Nothing but a huge, thin clock on black.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#000000",
+        "solidColor2": "#08080a",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Geist",
+        "fontDisplay": "Geist",
+        "accent": "#ffffff",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.12,
+            "y": 0.25,
+            "w": 0.76,
+            "h": 0.46
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monochrome Serif",
+      "vibe": "Minimal",
+      "desc": "Black and white, a classic serif clock and a scratchpad. Very editorial.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0e0e0e",
+        "solidColor2": "#161616",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#f4f1ea",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.16,
+            "w": 0.46,
+            "h": 0.6
+          },
+          "config": {
+            "style": "classic",
+            "caption": "Less, but better."
+          }
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": true,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.18,
+            "w": 0.3,
+            "h": 0.56
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Mono",
+      "vibe": "Minimal",
+      "desc": "Everything in Geist Mono, no cards, no color. Clock, timer, list.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0a0a0a",
+        "solidColor2": "#121212",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Geist Mono",
+        "fontDisplay": "Geist Mono",
+        "accent": "#e6e6e6",
+        "columns": 4,
+        "rows": 3,
+        "gap": 22,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "h24": true
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "One Thing",
+      "vibe": "Minimal",
+      "desc": "A single list in the middle of the screen. Do the first item.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#ffb48f",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 28,
+        "dim": 0.15
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.43,
+            "y": 0.08,
+            "w": 0.14,
+            "h": 0.12
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.31,
+            "y": 0.26,
+            "w": 0.38,
+            "h": 0.5
+          },
+          "config": {
+            "title": "One thing today"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Breathing Room",
+      "vibe": "Minimal",
+      "desc": "Slow blue light and a clock. Room to think.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Inter",
+        "accent": "#9fb4ff",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.28,
+            "w": 0.6,
+            "h": 0.36
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "caption": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Swiss",
+      "vibe": "Minimal",
+      "desc": "A strict six-column grid, hairline borders and one red.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0b0b0b",
+        "solidColor2": "#111111",
+        "fontUI": "Archivo",
+        "fontDisplay": "Archivo",
+        "accent": "#ff3b30",
+        "columns": 6,
+        "rows": 4,
+        "gap": 8,
+        "radius": 4,
+        "cardStyle": "clear",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked",
+            "h24": true
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Corner Clock",
+      "vibe": "Minimal",
+      "desc": "The city at night, with the time and the song tucked into the corners.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Geist",
+        "accent": "#ffd7a8",
+        "dim": 0.35
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.78,
+            "y": 0.74,
+            "w": 0.19,
+            "h": 0.18
+          },
+          "config": {
+            "style": "minimal",
+            "align": "left",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.78,
+            "w": 0.4,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dot Grid",
+      "vibe": "Minimal",
+      "desc": "Glowing dot type over a moving grid. Acid yellow accent.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Space Mono",
+        "fontDisplay": "Doto",
+        "accent": "#e9ff70",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.14,
+            "w": 0.44,
+            "h": 0.66
+          },
+          "config": {
+            "style": "stacked",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.66,
+            "y": 0.16,
+            "w": 0.22,
+            "h": 0.58
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Pomodoro Only",
+      "vibe": "Focus",
+      "desc": "A big timer, your list beside it, and nothing to fiddle with.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#ff8f6b",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 30,
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.14,
+            "y": 0.18,
+            "w": 0.38,
+            "h": 0.62
+          },
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.18,
+            "w": 0.28,
+            "h": 0.62
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Exam Countdown",
+      "vibe": "Focus",
+      "desc": "The days left, loud, in Bebas Neue. Timer and list to close the gap.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#121008",
+        "solidColor2": "#211b0c",
+        "fontUI": "Inter",
+        "fontDisplay": "Bebas Neue",
+        "accent": "#ffd166",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.3,
+        "radius": 18,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Final exam"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Study plan"
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Practice sets",
+            "icon": "book",
+            "goal": 4
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Library",
+      "vibe": "Focus",
+      "desc": "Dark wood, brass accents and a big page of notes.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#17120c",
+        "solidColor2": "#251c12",
+        "fontUI": "Manrope",
+        "fontDisplay": "Playfair Display",
+        "accent": "#e0b872",
+        "columns": 5,
+        "rows": 3,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "radius": 14,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Reading notes"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Pages read",
+            "icon": "book",
+            "goal": 30
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Paper due"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lecture Day",
+      "vibe": "Focus",
+      "desc": "Notes front and center, a countdown to the next class and your to-dos.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "fontUI": "Inter",
+        "fontDisplay": "Space Grotesk",
+        "accent": "#8fd3ff",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.4,
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Lecture notes"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Next class"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "goal": 2
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Night Owl",
+      "vibe": "Focus",
+      "desc": "Late-night city, a warm amber timer and a sleep tracker to keep you honest.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "fontUI": "Manrope",
+        "fontDisplay": "Manrope",
+        "accent": "#ffd28f",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.45,
+        "dim": 0.45,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "peach",
+          "name": "Hoot",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Hours slept",
+            "icon": "sleep",
+            "goal": 8
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Flow State",
+      "vibe": "Focus",
+      "desc": "Timer on the left, lyrics on the right, cyan light in between.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Outfit",
+        "fontDisplay": "Unbounded",
+        "accent": "#7cf0ff",
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.18,
+            "w": 0.36,
+            "h": 0.6
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.24,
+            "w": 0.38,
+            "h": 0.48
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint Board",
+      "vibe": "Focus",
+      "desc": "A big task list with a timer, stats and a deadline. Twelve cells, zero waste.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0d1117",
+        "solidColor2": "#161b22",
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Space Grotesk",
+        "accent": "#58a6ff",
+        "columns": 4,
+        "rows": 3,
+        "gap": 10,
+        "radius": 14,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "This sprint"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Commits",
+            "icon": "book",
+            "goal": 5
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Sprint ends"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Watch",
+      "vibe": "Focus",
+      "desc": "For when Claude is working: activity front and center, a timer and your music.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#14100d",
+        "solidColor2": "#221a14",
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Space Grotesk",
+        "accent": "#e8956b",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.3,
+        "radius": 20,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "cream",
+          "name": "Biscuit",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "activity",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Prompts to try"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Build Station",
+      "vibe": "Focus",
+      "desc": "Watch long builds and renders finish while you knock out the list.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "fontUI": "JetBrains Mono",
+        "fontDisplay": "JetBrains Mono",
+        "accent": "#7ee787",
+        "columns": 5,
+        "rows": 3,
+        "gap": 10,
+        "radius": 10,
+        "cardOpacity": 0.55,
+        "dim": 0.35
+      },
+      "widgets": [
+        {
+          "type": "activity",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Backlog"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Scratch"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Karaoke Night",
+      "vibe": "Music",
+      "desc": "Giant chat-bubble lyrics over a pixel sunset. Sing along.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Syne",
+        "fontDisplay": "Unbounded",
+        "accent": "#ff7ab6",
+        "dim": 0.15
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.14,
+            "w": 0.6,
+            "h": 0.68
+          },
+          "config": {
+            "style": "bubbles",
+            "showNext": true
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.82,
+            "y": 0.05,
+            "w": 0.15,
+            "h": 0.12
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vinyl Lounge",
+      "vibe": "Music",
+      "desc": "Warm leather tones, a player card and a shiba nodding along.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1a0f0a",
+        "solidColor2": "#3a1d12",
+        "layoutMode": "free",
+        "fontUI": "Manrope",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#ffb070",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 24,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "shiba",
+          "name": "Kobe",
+          "height": 120,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.28,
+            "y": 0.3,
+            "w": 0.44,
+            "h": 0.22
+          },
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.08,
+            "w": 0.2,
+            "h": 0.18
+          },
+          "config": {
+            "style": "classic",
+            "weather": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Concert Lights",
+      "vibe": "Music",
+      "desc": "One huge lyric line across the bottom like a stage screen.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Bebas Neue",
+        "accent": "#ffe066",
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.62,
+            "w": 0.9,
+            "h": 0.24
+          },
+          "config": {
+            "style": "line",
+            "showNext": false
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.8,
+            "y": 0.06,
+            "w": 0.16,
+            "h": 0.16
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lyrics Only",
+      "vibe": "Music",
+      "desc": "Rain, and the words of whatever you’re playing. That’s it.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "rain"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#dfe8ff",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.12,
+            "y": 0.26,
+            "w": 0.76,
+            "h": 0.46
+          },
+          "config": {
+            "style": "line",
+            "showNext": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bedroom Pop",
+      "vibe": "Music",
+      "desc": "Pink and purple, pixel type, a bunny bopping to the beat.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#2a1630",
+        "solidColor2": "#4a2148",
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ff9fe5",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 26,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "bunny",
+          "coat": "snow",
+          "name": "Mallow",
+          "height": 120,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.52,
+            "y": 0.12,
+            "w": 0.42,
+            "h": 0.56
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.12,
+            "w": 0.36,
+            "h": 0.22
+          },
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.18,
+            "h": 0.2
+          },
+          "config": {
+            "label": "Water",
+            "goal": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "Synthwave",
+      "vibe": "Music",
+      "desc": "Neon grid, a Monoton clock and hot pink everything.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Monoton",
+        "accent": "#ff2fd6",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.5,
+            "h": 0.28
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.66,
+            "w": 0.38,
+            "h": 0.18
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Game Boy",
+      "vibe": "Retro",
+      "desc": "Four shades of green, VT323 type and a pixel frog.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0f380f",
+        "solidColor2": "#306230",
+        "fontUI": "VT323",
+        "fontDisplay": "VT323",
+        "accent": "#9bbc0f",
+        "columns": 4,
+        "rows": 3,
+        "gap": 12,
+        "radius": 4,
+        "cardStyle": "clear",
+        "cardBorder": true,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "frog",
+          "coat": "leaf",
+          "name": "Pixel",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Quests"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Potions",
+            "icon": "pill",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "vibe": "Retro",
+      "desc": "Cyan on a scrolling grid, Silkscreen type, high scores optional.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "fontUI": "Silkscreen",
+        "fontDisplay": "Silkscreen",
+        "accent": "#00e5ff",
+        "columns": 5,
+        "rows": 3,
+        "gap": 10,
+        "radius": 6,
+        "cardOpacity": 0.5,
+        "dim": 0.25
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Level goals"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "ghost",
+            "coat": "mint",
+            "name": "Blinky"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coins",
+            "goal": 10
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Boss fight"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pixel Café",
+      "vibe": "Retro",
+      "desc": "The cozy pixel room with glass cards and a gray cat out front.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "fontUI": "Pixelify Sans",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.35,
+        "radius": 14,
+        "dim": 0.15,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "gray",
+          "name": "Latte",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Menu"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DOS Prompt",
+      "vibe": "Retro",
+      "desc": "C:\\> blue screen nostalgia with yellow text and solid boxes.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0000a8",
+        "solidColor2": "#000080",
+        "fontUI": "VT323",
+        "fontDisplay": "VT323",
+        "accent": "#ffff55",
+        "columns": 4,
+        "rows": 3,
+        "gap": 8,
+        "radius": 0,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "TODO.TXT"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "README"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Y2K",
+      "vibe": "Retro",
+      "desc": "Chrome-blue gradients, Orbitron and that early-internet optimism.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0a1a3a",
+        "solidColor2": "#2a5aa0",
+        "fontUI": "Outfit",
+        "fontDisplay": "Orbitron",
+        "accent": "#7df9ff",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.25,
+        "radius": 30,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "bunny",
+          "coat": "smoke",
+          "name": "Bit",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "bubbles"
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "New Year"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "8-bit Sunset",
+      "vibe": "Retro",
+      "desc": "Pixel sun, Silkscreen clock and a duck waddling along the shore.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Silkscreen",
+        "fontDisplay": "Silkscreen",
+        "accent": "#ffd36e",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "duck",
+          "coat": "cloud",
+          "name": "Quackers",
+          "height": 100,
+          "floor": 0.95,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.07,
+            "w": 0.38,
+            "h": 0.2
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.8,
+            "y": 0.07,
+            "w": 0.16,
+            "h": 0.24
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Fireplace",
+      "vibe": "Cozy",
+      "desc": "Ember reds, a classic clock and a sleepy chocolate pup by the fire.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1a0a05",
+        "solidColor2": "#3d1408",
+        "fontUI": "Manrope",
+        "fontDisplay": "Fraunces",
+        "accent": "#ff8a3d",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.25,
+        "radius": 22,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "choco",
+          "name": "Cocoa",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "caption": "Stay warm."
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Cocoa",
+            "goal": 2
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Holidays"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cabin",
+      "vibe": "Cozy",
+      "desc": "The pixel room, handwritten Caveat type and a full desk of widgets.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "fontUI": "Manrope",
+        "fontDisplay": "Caveat",
+        "accent": "#ffcf8f",
+        "columns": 5,
+        "rows": 3,
+        "cardOpacity": 0.4,
+        "radius": 20,
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic"
+          }
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Cabin notes"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "cat",
+            "coat": "ginger",
+            "name": "Maple"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Walks",
+            "icon": "walk",
+            "goal": 2
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Rainy Library",
+      "vibe": "Cozy",
+      "desc": "Rain outside, solid paper-like cards inside. Long reading sessions.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "rain"
+        },
+        "fontUI": "Manrope",
+        "fontDisplay": "Playfair Display",
+        "accent": "#e7c9a0",
+        "columns": 4,
+        "rows": 3,
+        "cardStyle": "solid",
+        "cardBorder": false,
+        "cardShadow": true,
+        "radius": 16,
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Chapter notes"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "weather": true
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Chapters",
+            "icon": "book",
+            "goal": 3
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Blanket Fort",
+      "vibe": "Cozy",
+      "desc": "Dusky plum, scribbly Caveat and a mocha bunny keeping you company.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1d1a2e",
+        "solidColor2": "#2f2340",
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Caveat",
+        "accent": "#ffc7a6",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 28,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "bunny",
+          "coat": "mocha",
+          "name": "Pudding",
+          "height": 120,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.1,
+            "w": 0.38,
+            "h": 0.24
+          },
+          "config": {
+            "style": "minimal",
+            "caption": ""
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.58,
+            "y": 0.1,
+            "w": 0.36,
+            "h": 0.18
+          },
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.58,
+            "y": 0.32,
+            "w": 0.17,
+            "h": 0.22
+          },
+          "config": {
+            "label": "Water",
+            "goal": 6
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.77,
+            "y": 0.32,
+            "w": 0.17,
+            "h": 0.22
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Snow Day",
+      "vibe": "Cozy",
+      "desc": "Icy blues, a snow-white bunny and a countdown to winter break.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0e1624",
+        "solidColor2": "#24324a",
+        "fontUI": "Inter",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#dfefff",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.2,
+        "radius": 24,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "bunny",
+          "coat": "snow",
+          "name": "Flurry",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Winter break"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Hot drinks",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Autumn Desk",
+      "vibe": "Cozy",
+      "desc": "Pumpkin orange, Fraunces and a reading tracker for sweater weather.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1f140a",
+        "solidColor2": "#3a2410",
+        "fontUI": "Manrope",
+        "fontDisplay": "Fraunces",
+        "accent": "#ff9b3d",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.25,
+        "radius": 20,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Pages read",
+            "icon": "book",
+            "goal": 20
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Peach",
+      "vibe": "Aesthetic",
+      "desc": "Soft peach on rose-brown, no cards at all, lyrics as bubbles.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#2b1a1f",
+        "solidColor2": "#4a2a30",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Syne",
+        "fontDisplay": "Syne",
+        "accent": "#ffb48f",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.16,
+            "w": 0.42,
+            "h": 0.5
+          },
+          "config": {
+            "style": "stacked"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.2,
+            "w": 0.38,
+            "h": 0.5
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lavender Haze",
+      "vibe": "Aesthetic",
+      "desc": "Purple light, a serif clock and a lilac ghost drifting past.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#c9a7ff",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "lilac",
+          "name": "Haze",
+          "height": 110,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.22,
+            "y": 0.14,
+            "w": 0.56,
+            "h": 0.38
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.54,
+            "w": 0.6,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mint",
+      "vibe": "Aesthetic",
+      "desc": "Fresh green glass with extra-round corners.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0d1f1a",
+        "solidColor2": "#123a30",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#8ff0c4",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.2,
+        "radius": 32,
+        "gap": 16,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Water",
+            "goal": 8
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "frog",
+            "coat": "pond",
+            "name": "Basil"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Sakura",
+      "vibe": "Aesthetic",
+      "desc": "Cherry blossom pinks, DM Serif and a cream cat.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#2a121c",
+        "solidColor2": "#4a1f33",
+        "layoutMode": "free",
+        "fontUI": "Manrope",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#ffb7d0",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 26,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "cream",
+          "name": "Hana",
+          "height": 115,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.1,
+            "w": 0.4,
+            "h": 0.26
+          },
+          "config": {
+            "style": "classic"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.42,
+            "w": 0.2,
+            "h": 0.2
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.1,
+            "w": 0.38,
+            "h": 0.18
+          },
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.7,
+            "y": 0.32,
+            "w": 0.24,
+            "h": 0.36
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Magazine",
+      "vibe": "Aesthetic",
+      "desc": "Big Bebas numerals, Instrument Serif text and a red-orange kicker.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#111111",
+        "solidColor2": "#161616",
+        "fontUI": "Instrument Serif",
+        "fontDisplay": "Bebas Neue",
+        "accent": "#ff4d2e",
+        "columns": 5,
+        "rows": 3,
+        "gap": 6,
+        "radius": 2,
+        "cardStyle": "clear",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "stacked"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Deadline"
+          }
+        },
+        {
+          "type": "notes",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Ideas"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "line"
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Golden Hour",
+      "vibe": "Aesthetic",
+      "desc": "The pixel sunset in warm gold glass, with everything you need in a row.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "fontUI": "Outfit",
+        "fontDisplay": "Fraunces",
+        "accent": "#ffc46b",
+        "columns": 5,
+        "rows": 3,
+        "cardOpacity": 0.22,
+        "radius": 24,
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Today"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "cat",
+            "coat": "ginger",
+            "name": "Honey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mission Control",
+      "vibe": "Busy",
+      "desc": "Every widget, a six-by-four grid, nothing hidden. For maximalists.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "JetBrains Mono",
+        "accent": "#8fd3ff",
+        "columns": 6,
+        "rows": 4,
+        "gap": 8,
+        "radius": 12,
+        "cardOpacity": 0.5,
+        "dim": 0.35
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "activity",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Workouts",
+            "icon": "gym",
+            "goal": 1
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Dense Dashboard",
+      "vibe": "Busy",
+      "desc": "Fifteen cells, fifteen things to look at. Glass on deep navy.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0a0f1f",
+        "solidColor2": "#121a33",
+        "fontUI": "Inter",
+        "fontDisplay": "Inter",
+        "accent": "#7aa2ff",
+        "columns": 5,
+        "rows": 3,
+        "gap": 8,
+        "radius": 14,
+        "cardOpacity": 0.3,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Steps (k)",
+            "icon": "walk",
+            "goal": 8
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "dog",
+            "coat": "golden",
+            "name": "Sunny"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Newsroom",
+      "vibe": "Busy",
+      "desc": "Three time-zone columns, a big clock and a deadline. Very on-air.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0c0c0e",
+        "solidColor2": "#17171c",
+        "fontUI": "Archivo",
+        "fontDisplay": "Archivo",
+        "accent": "#ff5f5f",
+        "columns": 6,
+        "rows": 3,
+        "gap": 8,
+        "radius": 8,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "h24": true
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "New York",
+                "tz": "America/New_York"
+              },
+              {
+                "label": "Chicago",
+                "tz": "America/Chicago"
+              },
+              {
+                "label": "Denver",
+                "tz": "America/Denver"
+              },
+              {
+                "label": "Los Angeles",
+                "tz": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "London",
+                "tz": "Europe/London"
+              },
+              {
+                "label": "Paris",
+                "tz": "Europe/Paris"
+              },
+              {
+                "label": "Berlin",
+                "tz": "Europe/Berlin"
+              },
+              {
+                "label": "Dubai",
+                "tz": "Asia/Dubai"
+              }
+            ]
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "Mumbai",
+                "tz": "Asia/Kolkata"
+              },
+              {
+                "label": "Singapore",
+                "tz": "Asia/Singapore"
+              },
+              {
+                "label": "Tokyo",
+                "tz": "Asia/Tokyo"
+              },
+              {
+                "label": "Sydney",
+                "tz": "Australia/Sydney"
+              }
+            ]
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "On air"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Rundown"
+          }
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Wire"
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Everything Bagel",
+      "vibe": "Busy",
+      "desc": "Pets, timers, lyrics, habits. All of it, at once, on the orbs.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "fontUI": "Outfit",
+        "fontDisplay": "Unbounded",
+        "accent": "#ffb48f",
+        "columns": 5,
+        "rows": 4,
+        "gap": 10,
+        "radius": 20,
+        "cardOpacity": 0.3,
+        "dim": 0.1,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "snow",
+          "name": "Bagel",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "bubbles"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "frog",
+            "coat": "berry",
+            "name": "Jam"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Stretch",
+            "icon": "gym",
+            "goal": 3
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Command Deck",
+      "vibe": "Busy",
+      "desc": "Free-floating panels with hairline borders, like a cockpit HUD.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "fontUI": "Space Mono",
+        "fontDisplay": "Orbitron",
+        "accent": "#5cf2ff",
+        "cardStyle": "glass",
+        "cardBorder": true,
+        "radius": 6,
+        "cardOpacity": 0.3,
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.06,
+            "w": 0.3,
+            "h": 0.2
+          },
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "activity",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.29,
+            "w": 0.22,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.27,
+            "y": 0.29,
+            "w": 0.18,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.47,
+            "y": 0.06,
+            "w": 0.3,
+            "h": 0.2
+          },
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.47,
+            "y": 0.29,
+            "w": 0.22,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.79,
+            "y": 0.06,
+            "w": 0.18,
+            "h": 0.2
+          },
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.71,
+            "y": 0.29,
+            "w": 0.26,
+            "h": 0.56
+          },
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "Pet Party",
+      "vibe": "Busy",
+      "desc": "Three companions, a dog on the floor and enough widgets to keep them busy.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "fontUI": "Pixelify Sans",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "columns": 5,
+        "rows": 3,
+        "cardOpacity": 0.35,
+        "radius": 16,
+        "dim": 0.2,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "golden",
+          "name": "Goldie",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "cat",
+            "coat": "ginger",
+            "name": "Mochi"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "bunny",
+            "coat": "night",
+            "name": "Inky"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "duck",
+            "coat": "sunny",
+            "name": "Pancake"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Treats",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

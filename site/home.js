@@ -94,7 +94,15 @@
     pop(b);
   }));
 
-  // ---------- LyricWall: flip the mini monitor between the hub and LyricWall ----------
+  // ---------- Idle mode: switch the preview between the hub and its idle screen ----------
+  const idleBtns = $$('.idles button');
+  idleBtns.forEach((b) => b.addEventListener('click', () => {
+    idleBtns.forEach((x) => x.setAttribute('aria-checked', x === b));
+    $('#idleDemo')?.contentWindow?.postMessage({ type: 'sh-idle', on: b.dataset.idle === '1' }, '*');
+    pop(b);
+  }));
+
+  // ---------- Music: flip the mini monitor between the widget and full-screen lyrics ----------
   const viewBtns = $$('.views button');
   viewBtns.forEach((b) => b.addEventListener('click', () => {
     viewBtns.forEach((x) => x.setAttribute('aria-checked', x === b));

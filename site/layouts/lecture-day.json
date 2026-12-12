@@ -1,0 +1,115 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Lecture Day",
+      "vibe": "Focus",
+      "desc": "Notes front and center, a countdown to the next class and your to-dos.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "fontUI": "Inter",
+        "fontDisplay": "Space Grotesk",
+        "accent": "#8fd3ff",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.4,
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "notes",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Lecture notes"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Next class"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "goal": 2
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        }
+      ]
+    }
+  ]
+}

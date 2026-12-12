@@ -1,0 +1,67 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Monochrome Serif",
+      "vibe": "Minimal",
+      "desc": "Black and white, a classic serif clock and a scratchpad. Very editorial.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0e0e0e",
+        "solidColor2": "#161616",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#f4f1ea",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.16,
+            "w": 0.46,
+            "h": 0.6
+          },
+          "config": {
+            "style": "classic",
+            "caption": "Less, but better."
+          }
+        },
+        {
+          "type": "notes",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": true,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.18,
+            "w": 0.3,
+            "h": 0.56
+          },
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

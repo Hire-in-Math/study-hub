@@ -129,10 +129,11 @@ export function usePetState({ vibe = true } = {}) {
 }
 
 // A pet that wanders left and right inside its parent when it has nothing better to do.
-export function RoamingPet({ species, coat, height, roam = true, vibe = true, onState, interactive = true, speed = 1 }) {
+export function RoamingPet({ species, coat, height, roam = true, vibe = true, onState, interactive = true, speed = 1, forceState = null }) {
   const box = useRef(null)
   const petEl = useRef(null)
-  const { state, base, override, poke } = usePetState({ vibe })
+  const { base: liveBase, override, poke } = usePetState({ vibe })
+  const base = forceState || liveBase
   const [walking, setWalking] = useState(false)
   const [flip, setFlip] = useState(false)
   const sim = useRef({ x: 0.5, target: null, wait: performance.now() + 2500, last: performance.now() })

@@ -75,3 +75,24 @@ const zip = new URL('study-hub-wallpapers.zip', wpDir)
 const wtpl = fs.readFileSync(new URL('../site/wallpapers.template.html', import.meta.url), 'utf8')
 fs.writeFileSync(new URL('../site/wallpapers.html', import.meta.url), wtpl.replace('{{CARDS}}', cards).replace('{{ZIPSIZE}}', fs.existsSync(zip) ? mb(fs.statSync(zip).size) : 'zip'))
 console.log('Wrote site/wallpapers.html')
+
+// Layouts page, from the library written by scripts/build-layouts.mjs
+const lyIndex = JSON.parse(fs.readFileSync(new URL('../site/layouts/index.json', import.meta.url), 'utf8'))
+const vibes = [...new Set(lyIndex.layouts.map((l) => l.vibe))]
+const filters = ['All', ...vibes].map((v) => `      <button type="button" data-vibe="${v}" aria-pressed="${v === 'All'}">${v}<span>${v === 'All' ? lyIndex.layouts.length : lyIndex.layouts.filter((l) => l.vibe === v).length}</span></button>`).join('\n')
+const kind = (l) => l.look.layoutMode === 'free' ? 'Free placement' : `${l.look.columns || 5}×${l.look.rows || 3} grid`
+const lyCards = lyIndex.layouts.map((l) => `      <article class="ly-card" data-vibe="${esc(l.vibe)}">
+        <img src="layouts/${l.thumb}" alt="${esc(l.name)} layout preview" loading="lazy" width="800" height="450" />
+        <div class="ly-body">
+          <div class="ly-top"><h2>${esc(l.name)}</h2><span class="ly-vibe">${esc(l.vibe)}</span></div>
+          <p>${esc(l.desc)}</p>
+          <p class="ly-meta">${l.widgets.length} widget${l.widgets.length > 1 ? 's' : ''} · ${kind(l)} · ${esc(l.look.fontDisplay || 'Geist')}${l.look.petBg?.enabled ? ' · pet' : ''}</p>
+          <div class="ly-actions">
+            <a class="bubble-btn sent" href="layouts/${l.file}" download="${l.slug}.studyhub.json">Download</a>
+            <a class="bubble-btn received" href="app/index.html?layout=${l.slug}" target="_blank" rel="noopener">Try it</a>
+          </div>
+        </div>
+      </article>`).join('\n')
+const ltpl = fs.readFileSync(new URL('../site/layouts.template.html', import.meta.url), 'utf8')
+fs.writeFileSync(new URL('../site/layouts.html', import.meta.url), ltpl.replaceAll('{{COUNT}}', String(lyIndex.layouts.length)).replace('{{FILTERS}}', filters).replace('{{CARDS}}', lyCards))
+console.log('Wrote site/layouts.html')

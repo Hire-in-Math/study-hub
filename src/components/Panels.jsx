@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Download, Pencil, RotateCcw, Save, Trash2, Upload, RefreshCw, Monitor } from 'lucide-react'
+import { Check, Download, Pencil, RotateCcw, Save, Trash2, Upload, RefreshCw, Monitor, ArrowUpRight, Loader2 } from 'lucide-react'
 import { isApp, useStore } from '../store'
 import { SCENES, SCENE_ORDER, DEFAULT_LOOK } from '../scenes'
 import { BUILTIN_WALLPAPERS } from '../wallpapers/Wallpaper'
@@ -59,8 +59,9 @@ const sceneWidgetsForThumb = (sc) => sc.widgets.map(([type, size, ex = {}]) => (
 // ---------- Layouts drawer ----------
 export function LayoutsDrawer() {
   const saved = useStore((s) => s.savedLayouts)
-  const current = useStore((s) => s.settings.scene)
-  const { setDrawer, applyScene, saveLayout, applyLayout, overwriteLayout, renameLayout, deleteLayout, importLayouts, showToast } = useStore.getState()
+  const active = useStore((s) => s.activeLayout)
+  const dirty = useStore((s) => s.isLayoutDirty())
+  const { setDrawer, requestLayout, saveLayout, overwriteLayout, renameLayout, deleteLayout, importLayouts, showToast } = useStore.getState()
   const [filter, setFilter] = useState('All')
   const [name, setName] = useState('')
   const [editing, setEditing] = useState(null)
@@ -79,9 +80,10 @@ export function LayoutsDrawer() {
   const onImport = async (f) => {
     try {
       const j = JSON.parse(await f.text())
-      const list = Array.isArray(j) ? j : j.layouts
-      importLayouts(list || [])
-      showToast(`Imported ${list?.length || 0} layouts`)
+      const list = Array.isArray(j) ? j : j.layouts || (j.widgets ? [j] : [])
+      const ids = importLayouts(list || [])
+      showToast(ids.length ? `Imported ${ids.length} layout${ids.length > 1 ? 's' : ''}` : 'No layouts in that file')
+      if (ids.length === 1) requestLayout('saved', ids[0])
     } catch {
       showToast('That file isn’t a Study Hub layout export')
     }
@@ -89,6 +91,16 @@ export function LayoutsDrawer() {
 
   return (
     <Drawer title="Layouts" onClose={() => setDrawer(null)}>
+      <div className={`mb-5 flex items-center gap-3 rounded-2xl border px-3.5 py-3 ${dirty ? 'border-[#ffc46b]/30 bg-[#ffc46b]/[0.07]' : 'border-white/10 bg-white/[0.04]'}`}>
+        <span className={`h-2 w-2 shrink-0 rounded-full ${dirty ? 'bg-[#ffc46b]' : 'bg-[#8ff0c4]'}`} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13.5px] text-white/90">{active?.kind === 'scene' || active?.kind === 'saved' ? active.name : 'Your setup'}</span>
+          <span className="block text-[12px] text-white/45">{dirty ? 'Edited. Save it so switching layouts won’t lose it.' : 'Saved. Nothing to lose.'}</span>
+        </span>
+        {dirty && active?.kind === 'saved' && (
+          <button type="button" onClick={() => { overwriteLayout(active.id); showToast(`Updated “${active.name}”`) }} className="shrink-0 rounded-full bg-white/[0.1] px-3 py-1.5 text-[12.5px] text-white hover:bg-white/[0.16]">Update</button>
+        )}
+      </div>
       <Section title="Save this setup">
         <form
           className="flex gap-2"
@@ -111,7 +123,7 @@ export function LayoutsDrawer() {
           <div className="grid grid-cols-2 gap-3">
             {saved.map((l) => (
               <div key={l.id} className="group">
-                <button type="button" onClick={() => applyLayout(l.id)} className="block w-full rounded-xl ring-accent/60 transition hover:ring-2">
+                <button type="button" onClick={() => requestLayout('saved', l.id)} className={`block w-full rounded-xl ring-accent/60 transition ${active?.id === l.id ? 'ring-2 ring-accent' : 'hover:ring-2'}`}>
                   <LayoutThumb look={l.look} widgets={l.widgets.filter((w) => !w.hidden)} />
                 </button>
                 <div className="mt-1.5 flex items-center gap-1">
@@ -124,7 +136,7 @@ export function LayoutsDrawer() {
                       onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
                     />
                   ) : (
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-white/80">{l.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-white/80">{l.name}{active?.id === l.id && dirty && <span className="ml-1 text-[#ffc46b]">•</span>}</span>
                   )}
                   <button type="button" title="Rename" aria-label="Rename" onClick={() => setEditing(l.id)} className="grid h-6 w-6 place-items-center rounded text-white/40 hover:text-white"><Pencil size={12} /></button>
                   <button type="button" title="Update with current setup" aria-label="Update" onClick={() => { overwriteLayout(l.id); showToast(`Updated “${l.name}”`) }} className="grid h-6 w-6 place-items-center rounded text-white/40 hover:text-white"><RefreshCw size={12} /></button>
@@ -152,20 +164,22 @@ export function LayoutsDrawer() {
           {SCENE_ORDER.filter((k) => filter === 'All' || SCENES[k].vibe === filter).map((k) => {
             const sc = SCENES[k]
             return (
-              <button type="button" key={k} onClick={() => applyScene(k)} className="text-left">
-                <div className={`rounded-xl transition ${current === k ? 'ring-2 ring-accent' : 'hover:ring-2 hover:ring-white/30'}`}>
+              <button type="button" key={k} onClick={() => requestLayout('scene', k)} className="text-left">
+                <div className={`rounded-xl transition ${active?.kind === 'scene' && active.id === k ? 'ring-2 ring-accent' : 'hover:ring-2 hover:ring-white/30'}`}>
                   <LayoutThumb look={sc.look} widgets={sceneWidgetsForThumb(sc)} />
                 </div>
                 <div className="mt-1.5 flex items-center justify-between">
                   <span className="text-[13px] text-white/85">{sc.name}</span>
-                  {current === k ? <Check size={13} className="text-accent" /> : <span className="text-[11px] text-white/35">{sc.vibe}</span>}
+                  {active?.kind === 'scene' && active.id === k ? (dirty ? <span className="text-[11px] text-[#ffc46b]">Edited</span> : <Check size={13} className="text-accent" />) : <span className="text-[11px] text-white/35">{sc.vibe}</span>}
                 </div>
               </button>
             )
           })}
         </div>
-        <p className="mt-3 text-[12px] text-white/40">Pre-made layouts keep your data. Widgets they don’t use are hidden, not deleted. Save your current setup first if you want to come back to it.</p>
+        <p className="mt-3 text-[12px] text-white/40">Pre-made layouts keep your data. Widgets they don’t use are hidden, not deleted. If you’ve changed the current layout, you’ll be asked to save it before switching.</p>
       </Section>
+
+      <MoreLayouts />
 
       <Section title="Share">
         <div className="flex gap-2">
@@ -179,6 +193,84 @@ export function LayoutsDrawer() {
         </div>
       </Section>
     </Drawer>
+  )
+}
+
+// ---------- layouts from the website ----------
+export const SITE = 'https://studyhub-n.netlify.app'
+let catalogCache = null
+export function useLayoutCatalog() {
+  const [state, setState] = useState(catalogCache ? { status: 'ok', list: catalogCache } : { status: 'loading', list: [] })
+  useEffect(() => {
+    if (catalogCache) return
+    let off = false
+    // the web app is served from the site, so a relative path works there; the desktop app asks the site
+    const urls = location.protocol.startsWith('http') && location.pathname.includes('/app/') ? ['../layouts/index.json', `${SITE}/layouts/index.json`] : [`${SITE}/layouts/index.json`]
+    ;(async () => {
+      for (const u of urls) {
+        try {
+          const r = await fetch(u, { cache: 'no-cache' })
+          if (!r.ok) continue
+          const j = await r.json()
+          catalogCache = (j.layouts || []).map((l) => ({ ...l, thumbUrl: l.thumb ? new URL(l.thumb, new URL(u, location.href)).href : null }))
+          if (!off) setState({ status: 'ok', list: catalogCache })
+          return
+        } catch {}
+      }
+      if (!off) setState({ status: 'error', list: [] })
+    })()
+    return () => { off = true }
+  }, [])
+  return state
+}
+
+function MoreLayouts() {
+  const { status, list } = useLayoutCatalog()
+  const [vibe, setVibe] = useState('All')
+  const [shown, setShown] = useState(12)
+  const { importLayouts, requestLayout, showToast } = useStore.getState()
+  const vibes = ['All', ...new Set(list.map((l) => l.vibe))]
+  const items = list.filter((l) => vibe === 'All' || l.vibe === vibe)
+  const add = (l) => {
+    const [id] = importLayouts([l])
+    if (!id) return
+    showToast(`Added “${l.name}” to My layouts`)
+    requestLayout('saved', id)
+  }
+  return (
+    <Section title={`More layouts${list.length ? ` · ${list.length}` : ''}`}>
+      {status === 'loading' && <div className="flex items-center gap-2 py-4 text-[13px] text-white/45"><Loader2 size={14} className="animate-spin" /> Loading layouts from the website…</div>}
+      {status === 'error' && <p className="py-2 text-[13px] text-white/45">Couldn’t reach the layout library. Check your connection, or grab layouts from the website and import them below.</p>}
+      {status === 'ok' && (
+        <>
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {vibes.map((v) => (
+              <button type="button" key={v} onClick={() => { setVibe(v); setShown(12) }} className={`rounded-full px-3 py-1 text-[12.5px] ${vibe === v ? 'bg-white text-black' : 'bg-white/[0.07] text-white/60 hover:text-white'}`}>{v}</button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {items.slice(0, shown).map((l) => (
+              <button type="button" key={l.slug} onClick={() => add(l)} className="group text-left" title={l.desc}>
+                <div className="overflow-hidden rounded-xl transition group-hover:ring-2 group-hover:ring-white/30">
+                  {l.thumbUrl ? <img src={l.thumbUrl} alt="" loading="lazy" className="aspect-video w-full object-cover" /> : <LayoutThumb look={l.look} widgets={l.widgets.filter((w) => !w.hidden)} />}
+                </div>
+                <div className="mt-1.5 flex items-center justify-between gap-2">
+                  <span className="truncate text-[13px] text-white/85">{l.name}</span>
+                  <span className="shrink-0 text-[11px] text-white/35">{l.vibe}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+          {items.length > shown && (
+            <button type="button" onClick={() => setShown((n) => n + 12)} className="mt-3 w-full rounded-xl border border-white/10 py-2 text-[13px] text-white/70 hover:text-white">Show more ({items.length - shown})</button>
+          )}
+          <p className="mt-3 text-[12px] text-white/40">Clicking one adds it to My layouts and switches to it.</p>
+        </>
+      )}
+      <a href={`${SITE}/layouts.html`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-[12.5px] text-accent hover:underline">
+        Browse them on the website <ArrowUpRight size={13} />
+      </a>
+    </Section>
   )
 }
 
@@ -259,7 +351,7 @@ function DisplaySettings() {
 // ---------- Settings drawer ----------
 export function SettingsDrawer() {
   const s = useStore((st) => st.settings)
-  const { setDrawer, setSettings, setPetBg, setLayoutMode, resetAll } = useStore.getState()
+  const { setDrawer, setSettings, setPetBg, setLayoutMode, resetAll, setIdle } = useStore.getState()
   const [confirm, setConfirm] = useState(false)
   const pb = s.petBg
   return (
@@ -343,9 +435,29 @@ export function SettingsDrawer() {
         <Toggle id="st-rm" label="Reduce motion" checked={s.reduceMotion} onChange={(reduceMotion) => setSettings({ reduceMotion })} />
       </Section>
 
+      <Section title="Idle mode">
+        <p className="mb-1 text-[12.5px] leading-relaxed text-white/45">
+          {isApp ? 'When you step away from your computer, the hub switches to a calm screen with the time, what’s playing, what’s running and a sleeping pet. Use your computer again and it comes back.' : 'When you leave this page alone, the hub switches to a calm screen with the time, what’s playing and a sleeping pet. Press I to turn it on yourself.'}
+        </p>
+        <Toggle id="st-id" label="Turn on by itself" checked={s.idle.enabled} onChange={(enabled) => setIdle({ enabled })} />
+        {s.idle.enabled && (
+          <div className="flex items-center justify-between py-1.5">
+            <span className="text-[14px]">After</span>
+            <Segmented size="sm" value={s.idle.after} onChange={(after) => setIdle({ after })} options={[2, 5, 10, 20].map((v) => ({ value: v, label: `${v} min` }))} />
+          </div>
+        )}
+        <Toggle id="st-idc" label="Big clock" checked={s.idle.clock} onChange={(clock) => setIdle({ clock })} />
+        <Toggle id="st-idm" label="What’s playing" checked={s.idle.music} onChange={(music) => setIdle({ music })} />
+        <Toggle id="st-ida" label="Activity" hint="Claude Code and watched apps" checked={s.idle.activity} onChange={(activity) => setIdle({ activity })} />
+        <Toggle id="st-ids" label="Focus time today" checked={s.idle.stats} onChange={(stats) => setIdle({ stats })} />
+        <Toggle id="st-idp" label="Sleeping pet" checked={s.idle.pet} onChange={(pet) => setIdle({ pet })} />
+        <Toggle id="st-idd" label="Drift slowly" hint="Moves everything a little over time, easy on OLED screens" checked={s.idle.drift} onChange={(drift) => setIdle({ drift })} />
+        <button type="button" onClick={() => useStore.getState().setIdleMode(true)} className="mt-2 rounded-full border border-white/15 px-3.5 py-1.5 text-[13px] text-white/75 hover:text-white">Try it now</button>
+      </Section>
+
       <Section title="Shortcuts">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
-          {[['Space', 'Start / pause timer'], ['E', 'Edit layout'], ['A', 'Add widget'], ['S', 'Layouts'], ['L', isApp ? 'Open LyricWall' : 'Full LyricWall mode'], ['F', 'Fullscreen'], ['Esc', 'Close panels']].map(([k, v]) => (
+          {[['Space', 'Start / pause timer'], ['E', 'Edit layout'], ['A', 'Add widget'], ['S', 'Layouts'], ['L', 'Full-screen lyrics'], ['I', 'Idle mode'], ['F', 'Fullscreen'], ['Esc', 'Close panels']].map(([k, v]) => (
             <div key={k} className="contents">
               <dt><kbd className="rounded-md border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[12px]">{k}</kbd></dt>
               <dd className="text-white/60">{v}</dd>

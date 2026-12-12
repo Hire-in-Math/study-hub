@@ -1,0 +1,161 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Arcade",
+      "vibe": "Retro",
+      "desc": "Cyan on a scrolling grid, Silkscreen type, high scores optional.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "fontUI": "Silkscreen",
+        "fontDisplay": "Silkscreen",
+        "accent": "#00e5ff",
+        "columns": 5,
+        "rows": 3,
+        "gap": 10,
+        "radius": 6,
+        "cardOpacity": 0.5,
+        "dim": 0.25
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Level goals"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "ghost",
+            "coat": "mint",
+            "name": "Blinky"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coins",
+            "goal": 10
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Boss fight"
+          }
+        }
+      ]
+    }
+  ]
+}

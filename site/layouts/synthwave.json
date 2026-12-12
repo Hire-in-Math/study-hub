@@ -1,0 +1,67 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Synthwave",
+      "vibe": "Music",
+      "desc": "Neon grid, a Monoton clock and hot pink everything.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Monoton",
+        "accent": "#ff2fd6",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.08,
+            "y": 0.1,
+            "w": 0.5,
+            "h": 0.28
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.66,
+            "w": 0.38,
+            "h": 0.18
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    }
+  ]
+}

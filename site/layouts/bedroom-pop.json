@@ -1,0 +1,101 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Bedroom Pop",
+      "vibe": "Music",
+      "desc": "Pink and purple, pixel type, a bunny bopping to the beat.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#2a1630",
+        "solidColor2": "#4a2148",
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ff9fe5",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 26,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "bunny",
+          "coat": "snow",
+          "name": "Mallow",
+          "height": 120,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.52,
+            "y": 0.12,
+            "w": 0.42,
+            "h": 0.56
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.12,
+            "w": 0.36,
+            "h": 0.22
+          },
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.18,
+            "h": 0.2
+          },
+          "config": {
+            "label": "Water",
+            "goal": 6
+          }
+        }
+      ]
+    }
+  ]
+}

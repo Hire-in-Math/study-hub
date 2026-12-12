@@ -1,0 +1,69 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "One Thing",
+      "vibe": "Minimal",
+      "desc": "A single list in the middle of the screen. Do the first item.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "fontUI": "Outfit",
+        "fontDisplay": "Outfit",
+        "accent": "#ffb48f",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 28,
+        "dim": 0.15
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.43,
+            "y": 0.08,
+            "w": 0.14,
+            "h": 0.12
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.31,
+            "y": 0.26,
+            "w": 0.38,
+            "h": 0.5
+          },
+          "config": {
+            "title": "One thing today"
+          }
+        }
+      ]
+    }
+  ]
+}

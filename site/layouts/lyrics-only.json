@@ -1,0 +1,47 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Lyrics Only",
+      "vibe": "Music",
+      "desc": "Rain, and the words of whatever you’re playing. That’s it.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "rain"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#dfe8ff",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.12,
+            "y": 0.26,
+            "w": 0.76,
+            "h": 0.46
+          },
+          "config": {
+            "style": "line",
+            "showNext": true
+          }
+        }
+      ]
+    }
+  ]
+}

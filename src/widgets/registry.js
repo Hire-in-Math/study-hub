@@ -1,9 +1,10 @@
-import { Clock3, Timer, Music2, ListTodo, Cat, Sparkles, GlassWater, NotebookPen, Hourglass, Globe2, BarChart3 } from 'lucide-react'
+import { Activity as ActivityIcon, Clock3, Timer, Music2, ListTodo, Cat, Sparkles, GlassWater, NotebookPen, Hourglass, Globe2, BarChart3 } from 'lucide-react'
 import ClockWidget, { ClockSettings } from './Clock'
 import PomodoroWidget, { PomodoroSettings } from './Pomodoro'
 import LyricWallWidget, { LyricWallSettings } from './LyricWall'
 import TasksWidget, { TasksSettings } from './Tasks'
 import CompanionWidget, { CompanionSettings } from './Companion'
+import ActivityWidget, { ActivitySettings } from './Activity'
 import {
   SparkWidget, SparkSettings, HabitWidget, HabitSettings, NotesWidget, NotesSettings,
   CountdownWidget, CountdownSettings, WorldClockWidget, WorldClockSettings, StatsWidget, StatsSettings,
@@ -27,5 +28,6 @@ export const WIDGETS = {
   notes: { name: 'Scratchpad', desc: 'Markdown notes for quick thoughts.', icon: NotebookPen, Component: NotesWidget, Settings: NotesSettings, extra: true },
   countdown: { name: 'Countdown', desc: 'Days, hours and minutes to an exam or deadline.', icon: Hourglass, Component: CountdownWidget, Settings: CountdownSettings, extra: true },
   worldclock: { name: 'World Clock', desc: 'Several time zones at a glance.', icon: Globe2, Component: WorldClockWidget, Settings: WorldClockSettings, extra: true },
+  activity: { name: 'Activity', desc: 'What Claude Code and your other apps are doing, and when they finish.', icon: ActivityIcon, Component: ActivityWidget, Settings: ActivitySettings },
   stats: { name: 'Focus Stats', desc: 'Minutes studied today and the last 7 days.', icon: BarChart3, Component: StatsWidget, Settings: StatsSettings, extra: true },
 }

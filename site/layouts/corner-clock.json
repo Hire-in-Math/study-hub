@@ -1,0 +1,68 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Corner Clock",
+      "vibe": "Minimal",
+      "desc": "The city at night, with the time and the song tucked into the corners.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Geist",
+        "accent": "#ffd7a8",
+        "dim": 0.35
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.78,
+            "y": 0.74,
+            "w": 0.19,
+            "h": 0.18
+          },
+          "config": {
+            "style": "minimal",
+            "align": "left",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.78,
+            "w": 0.4,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    }
+  ]
+}

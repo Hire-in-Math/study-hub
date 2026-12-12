@@ -1,0 +1,67 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Night Drive",
+      "vibe": "Chill",
+      "desc": "Neon skyline, chat-bubble lyrics and a stacked clock in Orbitron.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Space Grotesk",
+        "fontDisplay": "Orbitron",
+        "accent": "#ff6ad5",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.12,
+            "w": 0.2,
+            "h": 0.56
+          },
+          "config": {
+            "style": "stacked",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.58,
+            "y": 0.3,
+            "w": 0.37,
+            "h": 0.5
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Pixel Café",
+      "vibe": "Retro",
+      "desc": "The cozy pixel room with glass cards and a gray cat out front.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "fontUI": "Pixelify Sans",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.35,
+        "radius": 14,
+        "dim": 0.15,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "gray",
+          "name": "Latte",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Menu"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "8-bit Sunset",
+      "vibe": "Retro",
+      "desc": "Pixel sun, Silkscreen clock and a duck waddling along the shore.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Silkscreen",
+        "fontDisplay": "Silkscreen",
+        "accent": "#ffd36e",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "duck",
+          "coat": "cloud",
+          "name": "Quackers",
+          "height": 100,
+          "floor": 0.95,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.07,
+            "w": 0.38,
+            "h": 0.2
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.8,
+            "y": 0.07,
+            "w": 0.16,
+            "h": 0.24
+          },
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

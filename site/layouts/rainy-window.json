@@ -1,0 +1,67 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Rainy Window",
+      "vibe": "Chill",
+      "desc": "Rain on the glass, a quiet clock up top and the song in the corner.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "rain"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Instrument Serif",
+        "accent": "#a9c7ff",
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.08,
+            "w": 0.34,
+            "h": 0.22
+          },
+          "config": {
+            "style": "minimal",
+            "weather": true
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.63,
+            "y": 0.74,
+            "w": 0.33,
+            "h": 0.16
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    }
+  ]
+}

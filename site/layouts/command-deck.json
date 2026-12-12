@@ -1,0 +1,160 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Command Deck",
+      "vibe": "Busy",
+      "desc": "Free-floating panels with hairline borders, like a cockpit HUD.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "fontUI": "Space Mono",
+        "fontDisplay": "Orbitron",
+        "accent": "#5cf2ff",
+        "cardStyle": "glass",
+        "cardBorder": true,
+        "radius": 6,
+        "cardOpacity": 0.3,
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.06,
+            "w": 0.3,
+            "h": 0.2
+          },
+          "config": {
+            "style": "minimal",
+            "h24": true,
+            "weather": false
+          }
+        },
+        {
+          "type": "activity",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.03,
+            "y": 0.29,
+            "w": 0.22,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.27,
+            "y": 0.29,
+            "w": 0.18,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.47,
+            "y": 0.06,
+            "w": 0.3,
+            "h": 0.2
+          },
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "tasks",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.47,
+            "y": 0.29,
+            "w": 0.22,
+            "h": 0.56
+          },
+          "config": {}
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.79,
+            "y": 0.06,
+            "w": 0.18,
+            "h": 0.2
+          },
+          "config": {}
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.71,
+            "y": 0.29,
+            "w": 0.26,
+            "h": 0.56
+          },
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

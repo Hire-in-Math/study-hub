@@ -1,0 +1,81 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Vinyl Lounge",
+      "vibe": "Music",
+      "desc": "Warm leather tones, a player card and a shiba nodding along.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1a0f0a",
+        "solidColor2": "#3a1d12",
+        "layoutMode": "free",
+        "fontUI": "Manrope",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#ffb070",
+        "cardStyle": "glass",
+        "cardBorder": false,
+        "radius": 24,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "shiba",
+          "name": "Kobe",
+          "height": 120,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.28,
+            "y": 0.3,
+            "w": 0.44,
+            "h": 0.22
+          },
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": "clear",
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.08,
+            "w": 0.2,
+            "h": 0.18
+          },
+          "config": {
+            "style": "classic",
+            "weather": false
+          }
+        }
+      ]
+    }
+  ]
+}

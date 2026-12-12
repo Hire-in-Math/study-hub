@@ -1,0 +1,174 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Pet Party",
+      "vibe": "Busy",
+      "desc": "Three companions, a dog on the floor and enough widgets to keep them busy.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "fontUI": "Pixelify Sans",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "columns": 5,
+        "rows": 3,
+        "cardOpacity": 0.35,
+        "radius": 16,
+        "dim": 0.2,
+        "petBg": {
+          "enabled": true,
+          "species": "dog",
+          "coat": "golden",
+          "name": "Goldie",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "cat",
+            "coat": "ginger",
+            "name": "Mochi"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "bunny",
+            "coat": "night",
+            "name": "Inky"
+          }
+        },
+        {
+          "type": "companion",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "species": "duck",
+            "coat": "sunny",
+            "name": "Pancake"
+          }
+        },
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "minimal"
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "player"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Treats",
+            "goal": 3
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

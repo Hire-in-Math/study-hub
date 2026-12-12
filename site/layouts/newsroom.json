@@ -1,0 +1,214 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Newsroom",
+      "vibe": "Busy",
+      "desc": "Three time-zone columns, a big clock and a deadline. Very on-air.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#0c0c0e",
+        "solidColor2": "#17171c",
+        "fontUI": "Archivo",
+        "fontDisplay": "Archivo",
+        "accent": "#ff5f5f",
+        "columns": 6,
+        "rows": 3,
+        "gap": 8,
+        "radius": 8,
+        "cardStyle": "solid",
+        "cardBorder": true,
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "h24": true
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "New York",
+                "tz": "America/New_York"
+              },
+              {
+                "label": "Chicago",
+                "tz": "America/Chicago"
+              },
+              {
+                "label": "Denver",
+                "tz": "America/Denver"
+              },
+              {
+                "label": "Los Angeles",
+                "tz": "America/Los_Angeles"
+              }
+            ]
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "London",
+                "tz": "Europe/London"
+              },
+              {
+                "label": "Paris",
+                "tz": "Europe/Paris"
+              },
+              {
+                "label": "Berlin",
+                "tz": "Europe/Berlin"
+              },
+              {
+                "label": "Dubai",
+                "tz": "Asia/Dubai"
+              }
+            ]
+          }
+        },
+        {
+          "type": "worldclock",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "zones": [
+              {
+                "label": "Mumbai",
+                "tz": "Asia/Kolkata"
+              },
+              {
+                "label": "Singapore",
+                "tz": "Asia/Singapore"
+              },
+              {
+                "label": "Tokyo",
+                "tz": "Asia/Tokyo"
+              },
+              {
+                "label": "Sydney",
+                "tz": "Australia/Sydney"
+              }
+            ]
+          }
+        },
+        {
+          "type": "countdown",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "On air"
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Rundown"
+          }
+        },
+        {
+          "type": "notes",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "title": "Wire"
+          }
+        },
+        {
+          "type": "stats",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

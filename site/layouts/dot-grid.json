@@ -1,0 +1,65 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Dot Grid",
+      "vibe": "Minimal",
+      "desc": "Glowing dot type over a moving grid. Acid yellow accent.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "grid"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Space Mono",
+        "fontDisplay": "Doto",
+        "accent": "#e9ff70",
+        "dim": 0.2
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.14,
+            "w": 0.44,
+            "h": 0.66
+          },
+          "config": {
+            "style": "stacked",
+            "weather": false
+          }
+        },
+        {
+          "type": "pomodoro",
+          "size": "1x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.66,
+            "y": 0.16,
+            "w": 0.22,
+            "h": 0.58
+          },
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

@@ -344,3 +344,11 @@ body.reduce-motion *::after {
 .bubble-in { animation: bubbleIn .35s cubic-bezier(.2,.9,.3,1.3) both; }
 .is-app .app-drag { -webkit-app-region: drag; }
 .is-app .app-drag button, .is-app .app-drag a, .is-app .app-drag input { -webkit-app-region: no-drag; }
+
+@keyframes idleIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.idle-in {
+  animation: idleIn 1.2s ease both;
+}

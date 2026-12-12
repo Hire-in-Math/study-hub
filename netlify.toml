@@ -11,3 +11,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# the app's "More layouts" list reads these from the desktop app too
+[[headers]]
+  for = "/layouts/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

@@ -1,0 +1,129 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Sunday Morning",
+      "vibe": "Chill",
+      "desc": "Latte tones, a slow serif clock and a ginger cat. For the easy days.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#1d1612",
+        "solidColor2": "#3a2a1f",
+        "fontUI": "Manrope",
+        "fontDisplay": "Fraunces",
+        "accent": "#f2c49b",
+        "columns": 4,
+        "rows": 3,
+        "cardOpacity": 0.28,
+        "radius": 26,
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "ginger",
+          "name": "Toast",
+          "height": 76,
+          "floor": 0.995,
+          "roam": true,
+          "vibe": true,
+          "layer": "front"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "classic",
+            "caption": "No rush today."
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "style": "card"
+          }
+        },
+        {
+          "type": "habit",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Coffee",
+            "icon": "glass",
+            "goal": 2
+          }
+        },
+        {
+          "type": "spark",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "tasks",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {}
+        },
+        {
+          "type": "countdown",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": null,
+          "config": {
+            "label": "Brunch"
+          }
+        }
+      ]
+    }
+  ]
+}

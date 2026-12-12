@@ -3,7 +3,8 @@ import { useStore } from '../store'
 import { DEMO_LRC, DEMO_TRACK, demoArt, extractPalette, fetchLyrics, parseLrc } from './media'
 import { completeSpotifyLogin, spotifyNowPlaying } from './spotify'
 
-const demoStart = Date.now()
+// ?t=seconds starts the demo song partway in (used for the website's layout previews)
+const demoStart = Date.now() - (Number(new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('t')) || 0) * 1000
 const demoLines = parseLrc(DEMO_LRC)
 const DEMO_ART = demoArt()
 

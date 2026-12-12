@@ -1,0 +1,50 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Just Time",
+      "vibe": "Minimal",
+      "desc": "Nothing but a huge, thin clock on black.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#000000",
+        "solidColor2": "#08080a",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Geist",
+        "fontDisplay": "Geist",
+        "accent": "#ffffff",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.12,
+            "y": 0.25,
+            "w": 0.76,
+            "h": 0.46
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        }
+      ]
+    }
+  ]
+}

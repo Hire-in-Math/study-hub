@@ -1,0 +1,78 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Lazy Cat",
+      "vibe": "Chill",
+      "desc": "A big black cat owns the room. You get a tiny clock and the song.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "room"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Pixelify Sans",
+        "accent": "#ffcf8f",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "cat",
+          "coat": "black",
+          "name": "Shadow",
+          "height": 175,
+          "floor": 0.96,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.04,
+            "y": 0.06,
+            "w": 0.18,
+            "h": 0.16
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": "glass",
+          "border": false,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.66,
+            "y": 0.07,
+            "w": 0.3,
+            "h": 0.16
+          },
+          "config": {
+            "style": "player"
+          }
+        }
+      ]
+    }
+  ]
+}

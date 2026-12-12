@@ -1,6 +1,6 @@
 {
   "name": "study-hub",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -10,7 +10,6 @@
     "dist:mac": "vite build && electron-builder --mac",
     "dist:win": "vite build && electron-builder --win",
     "bridge": "node bridge/now-playing-bridge.mjs",
-    "sync-lyricwall": "node scripts/sync-lyricwall.cjs",
     "build:site": "node scripts/build-site.mjs && vite build --outDir site/app --emptyOutDir"
   },
   "devDependencies": {
@@ -57,7 +56,7 @@
   },
   "private": true,
   "type": "module",
-  "description": "A customizable second-monitor study hub with LyricWall built in",
+  "description": "A customizable second-monitor study hub with synced lyrics, pixel pets, idle mode and live wallpapers",
   "author": "Nihal Hiremath",
   "main": "electron/main.cjs",
   "build": {
@@ -66,7 +65,6 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "lyricwall/**/*",
       "package.json"
     ],
     "directories": {
@@ -92,8 +90,7 @@
       "category": "public.app-category.productivity",
       "artifactName": "Study-Hub-Mac.${ext}",
       "extendInfo": {
-        "NSAppleEventsUsageDescription": "Study Hub reads the song playing in Apple Music or Spotify to show its lyrics, and lets you play, pause and skip.",
-        "NSAudioCaptureUsageDescription": "LyricWall inside Study Hub listens to system audio so its visuals can pulse to the beat. Nothing is recorded or saved."
+        "NSAppleEventsUsageDescription": "Study Hub reads the song playing in Apple Music or Spotify to show its lyrics, and lets you play, pause and skip."
       }
     },
     "dmg": {

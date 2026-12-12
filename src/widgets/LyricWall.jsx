@@ -14,7 +14,7 @@ const WEB_SOURCES = [
   { value: 'embed', label: 'LyricWall URL', hint: 'Embed a LyricWall page in full mode.' },
 ]
 const APP_SOURCES = [
-  { value: 'app', label: 'LyricWall engine', hint: 'Whatever Spotify or Apple Music is playing, read by LyricWall’s own code.' },
+  { value: 'app', label: 'This computer', hint: 'Whatever Spotify or Apple Music is playing, or your Spotify account.' },
   { value: 'demo', label: 'Demo', hint: 'A built-in sample track with synced lyrics.' },
 ]
 
@@ -125,8 +125,8 @@ export default function LyricWallWidget({ config, size }) {
     <button
       type="button"
       onClick={() => setLyricFocus(true)}
-      title={isApp ? 'Open LyricWall (L)' : 'Full LyricWall mode (L)'}
-      aria-label="Open full LyricWall mode"
+      title="Full-screen lyrics (L)"
+      aria-label="Full-screen lyrics"
       className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-white/75 transition hover:bg-white/20 hover:text-white"
     >
       <Maximize2 size={15} strokeWidth={1.8} />
@@ -257,7 +257,7 @@ function AppMusicSource() {
         <p className="text-[12.5px] leading-relaxed text-white/50">Reads the Spotify or Apple Music app on this computer. No account needed. macOS asks once for permission to read the player.</p>
       ) : (
         <>
-          <FieldRow label="Spotify Client ID (same one LyricWall uses)" htmlFor="lw-ac">
+          <FieldRow label="Spotify Client ID (LyricWall’s works too)" htmlFor="lw-ac">
             <input id="lw-ac" className="field font-mono" value={cid} onChange={(e) => setCid(e.target.value.trim())} />
           </FieldRow>
           <button type="button" disabled={!cid} onClick={async () => { const r = await window.hub.lwLogin(cid); useStore.getState().showToast(r.ok ? 'Spotify connected' : r.error || 'Login failed'); refresh() }} className="rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-black disabled:opacity-40">
@@ -340,13 +340,7 @@ export function LyricWallSettings({ config, update }) {
         )}
       </Section>
       <Section title="Full mode">
-        {isApp && (
-          <div className="flex items-center justify-between py-1.5">
-            <span className="text-[14px]">L opens</span>
-            <Segmented size="sm" value={lyric.fullMode} onChange={(fullMode) => setLyric({ fullMode })} options={[{ value: 'lyricwall', label: 'LyricWall' }, { value: 'builtin', label: 'Hub lyrics view' }]} />
-          </div>
-        )}
-        <Toggle id="lw-g" label="Ambient edge lighting (hub view)" checked={lyric.glow} onChange={(glow) => setLyric({ glow })} />
+        <Toggle id="lw-g" label="Ambient edge lighting" checked={lyric.glow} onChange={(glow) => setLyric({ glow })} />
         <Slider id="lw-o" label="Lyric timing offset" min={-2000} max={2000} step={100} value={lyric.offsetMs} onChange={(offsetMs) => setLyric({ offsetMs })} format={(v) => `${v > 0 ? '+' : ''}${(v / 1000).toFixed(1)}s`} />
       </Section>
     </>

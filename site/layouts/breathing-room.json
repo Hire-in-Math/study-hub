@@ -1,0 +1,48 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Breathing Room",
+      "vibe": "Minimal",
+      "desc": "Slow blue light and a clock. Room to think.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Inter",
+        "accent": "#9fb4ff",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.28,
+            "w": 0.6,
+            "h": 0.36
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "caption": ""
+          }
+        }
+      ]
+    }
+  ]
+}

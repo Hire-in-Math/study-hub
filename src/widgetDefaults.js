@@ -17,6 +17,7 @@ export const DEFAULT_SIZE = {
   countdown: '2x1',
   worldclock: '1x2',
   stats: '2x1',
+  activity: '1x2',
 }
 
 export const DEFAULT_CONFIG = {
@@ -72,4 +73,5 @@ export const DEFAULT_CONFIG = {
     ],
   }),
   stats: () => ({ goal: 120 }),
+  activity: () => ({}),
 }

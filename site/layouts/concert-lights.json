@@ -1,0 +1,68 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Concert Lights",
+      "vibe": "Music",
+      "desc": "One huge lyric line across the bottom like a stage screen.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "city"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Bebas Neue",
+        "accent": "#ffe066",
+        "dim": 0.3
+      },
+      "widgets": [
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.05,
+            "y": 0.62,
+            "w": 0.9,
+            "h": 0.24
+          },
+          "config": {
+            "style": "line",
+            "showNext": false
+          }
+        },
+        {
+          "type": "clock",
+          "size": "1x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.8,
+            "y": 0.06,
+            "w": 0.16,
+            "h": 0.16
+          },
+          "config": {
+            "style": "minimal",
+            "weather": false
+          }
+        }
+      ]
+    }
+  ]
+}

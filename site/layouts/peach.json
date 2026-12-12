@@ -1,0 +1,68 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Peach",
+      "vibe": "Aesthetic",
+      "desc": "Soft peach on rose-brown, no cards at all, lyrics as bubbles.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#2b1a1f",
+        "solidColor2": "#4a2a30",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Syne",
+        "fontDisplay": "Syne",
+        "accent": "#ffb48f",
+        "dim": 0
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.16,
+            "w": 0.42,
+            "h": 0.5
+          },
+          "config": {
+            "style": "stacked"
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.2,
+            "w": 0.38,
+            "h": 0.5
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    }
+  ]
+}

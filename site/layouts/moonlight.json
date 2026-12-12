@@ -1,0 +1,80 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Moonlight",
+      "vibe": "Chill",
+      "desc": "Midnight blue, a ghost on patrol and just the essentials.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "solid"
+        },
+        "solidColor": "#070b1c",
+        "solidColor2": "#141c3d",
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "DM Serif Display",
+        "accent": "#dbe4ff",
+        "dim": 0,
+        "petBg": {
+          "enabled": true,
+          "species": "ghost",
+          "coat": "boo",
+          "name": "Luna",
+          "height": 100,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.62,
+            "w": 0.4,
+            "h": 0.24
+          },
+          "config": {
+            "style": "minimal",
+            "weather": true
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.62,
+            "y": 0.68,
+            "w": 0.33,
+            "h": 0.14
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    }
+  ]
+}

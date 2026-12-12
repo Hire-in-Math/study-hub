@@ -1,0 +1,64 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Flow State",
+      "vibe": "Focus",
+      "desc": "Timer on the left, lyrics on the right, cyan light in between.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "orbs"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Outfit",
+        "fontDisplay": "Unbounded",
+        "accent": "#7cf0ff",
+        "dim": 0.1
+      },
+      "widgets": [
+        {
+          "type": "pomodoro",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.06,
+            "y": 0.18,
+            "w": 0.36,
+            "h": 0.6
+          },
+          "config": {}
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.56,
+            "y": 0.24,
+            "w": 0.38,
+            "h": 0.48
+          },
+          "config": {
+            "style": "bubbles"
+          }
+        }
+      ]
+    }
+  ]
+}

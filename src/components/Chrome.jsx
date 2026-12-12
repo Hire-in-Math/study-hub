@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutGrid, LayoutTemplate, Plus, Image as ImageIcon, Music2, Maximize, Minimize, SlidersHorizontal, Check, CloudRain, Headphones, Coffee } from 'lucide-react'
+import { LayoutGrid, LayoutTemplate, Plus, Image as ImageIcon, Music2, Maximize, Minimize, SlidersHorizontal, Check, CloudRain, Headphones, Coffee, Moon } from 'lucide-react'
 import { useStore } from '../store'
 import { mmss } from '../lib/util'
 import { IconBtn } from './ui'
@@ -108,7 +108,8 @@ function DockBtn({ icon: Icon, label, onClick, active, primary }) {
 export function Dock({ visible }) {
   const edit = useStore((s) => s.edit)
   const drawer = useStore((s) => s.drawer)
-  const { setEdit, setDrawer, setLyricFocus } = useStore.getState()
+  const dirty = useStore((s) => s.isLayoutDirty())
+  const { setEdit, setDrawer, setLyricFocus, setIdleMode } = useStore.getState()
   const fs = useFullscreen()
   return (
     <nav
@@ -123,9 +124,13 @@ export function Dock({ visible }) {
         onClick={() => setEdit(!edit)}
       />
       <DockBtn icon={Plus} label="Add widget" active={drawer === 'library'} onClick={() => setDrawer(drawer === 'library' ? null : 'library')} />
-      <DockBtn icon={LayoutTemplate} label="Layouts" active={drawer === 'layouts'} onClick={() => setDrawer(drawer === 'layouts' ? null : 'layouts')} />
+      <span className="relative">
+        <DockBtn icon={LayoutTemplate} label="Layouts" active={drawer === 'layouts'} onClick={() => setDrawer(drawer === 'layouts' ? null : 'layouts')} />
+        {dirty && <span className="pointer-events-none absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#ffc46b] ring-2 ring-black/40" title="Layout has unsaved changes" />}
+      </span>
       <span className="mx-1 h-5 w-px bg-white/15" />
-      <IconBtn icon={Music2} label="Full LyricWall mode (L)" onClick={() => setLyricFocus(true)} />
+      <IconBtn icon={Music2} label="Full-screen lyrics (L)" onClick={() => setLyricFocus(true)} />
+      <IconBtn icon={Moon} label="Idle mode (I)" onClick={() => setIdleMode(true)} />
       <IconBtn icon={fs ? Minimize : Maximize} label="Fullscreen (F)" onClick={toggleFullscreen} />
     </nav>
   )

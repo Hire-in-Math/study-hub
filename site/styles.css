@@ -373,3 +373,27 @@ body[data-look="zen"], body[data-look="dots"], body[data-look="editorial"] { --l
 .motion .more-card { opacity: 0; }
 @media (max-width: 960px) { .more-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .more-grid, .compat { grid-template-columns: 1fr; } }
+
+/* layouts page */
+.ly-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.ly-filters button { font: inherit; font-size: 14.5px; color: var(--muted); background: rgba(255,255,255,.05); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; }
+.ly-filters button:hover { color: var(--ink); }
+.ly-filters button[aria-pressed="true"] { background: var(--ink); color: #0b0a10; box-shadow: none; }
+.ly-filters button span { opacity: .55; margin-left: 4px; }
+.ly-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 26px); }
+.ly-card { display: flex; flex-direction: column; border-radius: 20px; padding: 10px 10px 16px; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--line); transition: transform .35s ease, box-shadow .35s ease; }
+.ly-card[hidden] { display: none; }
+.ly-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255,180,143,.45), 0 20px 50px rgba(255,140,100,.1); }
+.ly-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #0c0a12; }
+.ly-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 6px 0; flex: 1; }
+.ly-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ly-card h2 { font-size: 19px; letter-spacing: -.01em; }
+.ly-vibe { flex: none; font-size: 12.5px; color: var(--peach); }
+.ly-card p { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.ly-meta { font-size: 12.5px; color: rgba(244,242,247,.42); }
+.ly-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.ly-actions .bubble-btn { padding: 9px 15px; font-size: 14px; }
+.motion .ly-card, .motion .ly-filters button { opacity: 0; }
+@media (max-width: 1000px) { .ly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .ly-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .nav nav a[href="wallpapers.html"]:not([aria-current]) { display: none; } }

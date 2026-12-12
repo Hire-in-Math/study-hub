@@ -1,0 +1,79 @@
+{
+  "app": "study-hub",
+  "version": 2,
+  "layouts": [
+    {
+      "name": "Slow Evening",
+      "vibe": "Chill",
+      "desc": "A pixel sunset, a centered serif clock and a duck vibing to your music.",
+      "look": {
+        "wallpaper": {
+          "kind": "builtin",
+          "id": "sunset"
+        },
+        "layoutMode": "free",
+        "cardStyle": "clear",
+        "cardBorder": false,
+        "fontUI": "Inter",
+        "fontDisplay": "Playfair Display",
+        "accent": "#ffd0a1",
+        "dim": 0.05,
+        "petBg": {
+          "enabled": true,
+          "species": "duck",
+          "coat": "sunny",
+          "name": "Sunny",
+          "height": 110,
+          "floor": 0.93,
+          "roam": true,
+          "vibe": true,
+          "layer": "behind"
+        }
+      },
+      "widgets": [
+        {
+          "type": "clock",
+          "size": "2x2",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.25,
+            "y": 0.12,
+            "w": 0.5,
+            "h": 0.32
+          },
+          "config": {
+            "style": "minimal",
+            "align": "center",
+            "weather": false
+          }
+        },
+        {
+          "type": "lyricwall",
+          "size": "2x1",
+          "hidden": false,
+          "style": null,
+          "border": null,
+          "accent": null,
+          "font": null,
+          "opacity": null,
+          "locked": false,
+          "free": {
+            "x": 0.2,
+            "y": 0.46,
+            "w": 0.6,
+            "h": 0.12
+          },
+          "config": {
+            "style": "line"
+          }
+        }
+      ]
+    }
+  ]
+}
