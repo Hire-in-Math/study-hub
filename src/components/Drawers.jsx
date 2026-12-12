@@ -215,7 +215,7 @@ export function WallpaperDrawer() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[13.5px] text-white">Get more live wallpapers</span>
-            <span className="block text-[12px] text-white/45">Free loops made for Study Hub</span>
+            <span className="block text-[12px] text-white/45">Free loops made for Study Hub, plus sites with thousands more</span>
           </span>
           <ArrowUpRight size={16} className="shrink-0 text-white/40 transition-colors group-hover:text-accent" />
         </a>
