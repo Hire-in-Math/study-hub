@@ -54,3 +54,24 @@ const tpl = fs.readFileSync(new URL('../site/index.template.html', import.meta.u
 const html = tpl.replace('{{LOGO1}}', logo(1)).replace('{{LOGO2}}', logo(2)).replace('{{PARADE}}', parade).replace('{{COATS}}', JSON.stringify(coats))
 fs.writeFileSync(new URL('../site/index.html', import.meta.url), html)
 console.log('Wrote site/index.html')
+
+// Wallpapers page, from the list written by scripts/render-wallpapers.mjs
+const wpDir = new URL('../site/wallpapers/', import.meta.url)
+const list = JSON.parse(fs.readFileSync(new URL('wallpapers.json', wpDir), 'utf8'))
+const mb = (b) => `${(b / 1e6).toFixed(1)} MB`
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+const cards = list.map((w) => `      <article class="wp-card${w.resolution.startsWith('2560') ? ' pixel' : ''}">
+        <video src="wallpapers/${w.file}" poster="wallpapers/${w.poster}" muted loop playsinline preload="none" aria-label="${esc(w.name)} preview"></video>
+        <div class="wp-body">
+          <div>
+            <h2>${esc(w.name)}</h2>
+            <p>${esc(w.blurb)}</p>
+            <p class="wp-meta">MP4 · ${w.resolution} · ${mb(w.size)} · 12s loop</p>
+          </div>
+          <a class="bubble-btn sent" href="wallpapers/${w.file}" download>Download</a>
+        </div>
+      </article>`).join('\n')
+const zip = new URL('study-hub-wallpapers.zip', wpDir)
+const wtpl = fs.readFileSync(new URL('../site/wallpapers.template.html', import.meta.url), 'utf8')
+fs.writeFileSync(new URL('../site/wallpapers.html', import.meta.url), wtpl.replace('{{CARDS}}', cards).replace('{{ZIPSIZE}}', fs.existsSync(zip) ? mb(fs.statSync(zip).size) : 'zip'))
+console.log('Wrote site/wallpapers.html')

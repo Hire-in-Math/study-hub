@@ -2,7 +2,7 @@
 
 ![Study Hub](site/assets/og.png)
 
-**[Website](https://studyhub-n.netlify.app/)** · **[Download for Mac](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Mac.dmg)** · **[Download for Windows](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Windows-Setup.exe)** · **[Try it in your browser](https://studyhub-n.netlify.app/app/)**
+**[Website](https://studyhub-n.netlify.app/)** · **[Download for Mac](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Mac.dmg)** · **[Download for Windows](https://github.com/Hire-in-Math/study-hub/releases/latest/download/Study-Hub-Windows-Setup.exe)** · **[Try it in your browser](https://studyhub-n.netlify.app/app/)** · **[Live wallpapers](https://studyhub-n.netlify.app/wallpapers.html)**
 
 A minimalist, deeply customizable second-monitor study hub. It's a desktop app for Mac and Windows, built the same way as LyricWall, and it has **LyricWall built in**.
 
@@ -58,7 +58,7 @@ In a browser, LyricWall sources are Demo, the desktop bridge (`npm run bridge`),
 - **Fonts**: 24 bundled fonts (works offline), separate fonts for big numbers/lyrics and interface text, plus a per-widget font.
 - **Cards**: Glass, Solid or No card; borders on/off; soft shadows; corner radius; opacity and blur. Every widget can override all of these.
 - **Pets**: Cat, Dog, Bunny, Frog, Duck and Ghost, 3–4 colours each. They sleep during focus, stretch on breaks, vibe to music, celebrate finished sessions and tasks, sip when you log water, wander around and love being clicked. Use the Zen Companion widget, or turn on **Desktop pet** to have one roam along the bottom of your wallpaper.
-- **Wallpapers**: Cozy Room and Pixel Sunset (pixel art), Lo-fi Night City, Rain on Window, Ambient Orbs, Dark Grid, Solid colour, or your own images/videos.
+- **Wallpapers**: Cozy Room and Pixel Sunset (pixel art), Lo-fi Night City, Rain on Window, Ambient Orbs, Dark Grid, Solid colour, or your own images/videos. Free looping wallpapers made for the app are on the [Wallpapers page](https://studyhub-n.netlify.app/wallpapers.html); `node scripts/render-wallpapers.mjs` renders them.
 - **Clock styles**: Classic, Minimal, Stacked, Analog. **LyricWall widget styles**: Card, Player, Bubbles (LyricWall's chat-bubble look), Just lyrics.
 
 ## Shortcuts

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, Plus, Eye, EyeOff, Trash2, Upload, Film, RotateCcw } from 'lucide-react'
+import { X, Plus, Eye, EyeOff, Trash2, Upload, Film, RotateCcw, Download, ArrowUpRight } from 'lucide-react'
 import { set as idbSet, get as idbGet, del as idbDel } from 'idb-keyval'
 import { isApp, useStore } from '../store'
 import { WIDGETS } from '../widgets/registry'
@@ -204,6 +204,21 @@ export function WallpaperDrawer() {
           }}
         />
         <p className="mt-2 text-[12px] text-white/40">JPG, PNG, WebP, MP4 or WebM. Saved in this browser, videos loop silently. You can also drop files here.</p>
+        <a
+          href="https://studyhub-n.netlify.app/wallpapers.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-colors hover:border-accent/60 hover:bg-white/[0.07]"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
+            <Download size={16} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13.5px] text-white">Get more live wallpapers</span>
+            <span className="block text-[12px] text-white/45">Free loops made for Study Hub</span>
+          </span>
+          <ArrowUpRight size={16} className="shrink-0 text-white/40 transition-colors group-hover:text-accent" />
+        </a>
       </Section>
 
       <Section title="Legibility">

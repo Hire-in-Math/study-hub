@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cozy-room",
+    "name": "Cozy Room",
+    "blurb": "Rain on the window, string lights and a desk lamp glowing in the corner.",
+    "file": "cozy-room.mp4",
+    "poster": "cozy-room.jpg",
+    "size": 865355,
+    "resolution": "2560×1440"
+  },
+  {
+    "id": "cozy-room-mochi",
+    "name": "Cozy Room with Mochi",
+    "blurb": "Same room, with Mochi asleep on the rug.",
+    "file": "cozy-room-mochi.mp4",
+    "poster": "cozy-room-mochi.jpg",
+    "size": 907274,
+    "resolution": "2560×1440"
+  },
+  {
+    "id": "pixel-sunset",
+    "name": "Pixel Sunset",
+    "blurb": "A retro sun sinking into the sea, with a palm tree swaying and birds passing.",
+    "file": "pixel-sunset.mp4",
+    "poster": "pixel-sunset.jpg",
+    "size": 303800,
+    "resolution": "2560×1440"
+  },
+  {
+    "id": "pixel-sunset-biscuit",
+    "name": "Pixel Sunset with Biscuit",
+    "blurb": "Biscuit the shiba trotting up and down the beach.",
+    "file": "pixel-sunset-biscuit.mp4",
+    "poster": "pixel-sunset-biscuit.jpg",
+    "size": 456165,
+    "resolution": "2560×1440"
+  },
+  {
+    "id": "night-city",
+    "name": "Lo-fi Night City",
+    "blurb": "Windows flicking on across a purple skyline, stars, and a train passing over the rail.",
+    "file": "night-city.mp4",
+    "poster": "night-city.jpg",
+    "size": 333357,
+    "resolution": "1920×1080"
+  },
+  {
+    "id": "rain-window",
+    "name": "Rain on Window",
+    "blurb": "Drops sliding down the glass over soft city bokeh.",
+    "file": "rain-window.mp4",
+    "poster": "rain-window.jpg",
+    "size": 1063890,
+    "resolution": "1920×1080"
+  }
+]
