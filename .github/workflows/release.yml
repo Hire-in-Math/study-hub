@@ -1,33 +1,59 @@
 # Builds the Mac (.dmg / .zip) and Windows (.exe) apps and attaches them to a GitHub Release.
-# Run it from the Actions tab (Run workflow), or push a tag like v2.0.0.
+# Runs by itself when the version in package.json changes on main (bump it, push, done).
+# You can still run it from the Actions tab (Run workflow) or push a tag like v2.1.1.
+# Installed copies of Study Hub see the new release within a few hours and update themselves.
 name: Release
 on:
   push:
+    branches: [main]
+    paths: ['package.json']
     tags: ['v*']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  # Create the release once, so the Mac and Windows builds don't race to create it.
+  # On a push, skip everything if this version was already released (package.json changed for another reason).
   prepare:
     runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
     steps:
       - uses: actions/checkout@v4
-      - name: Create release if it doesn't exist
+      - id: check
+        name: Create the release if this version is new
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V="v$(node -p "require('./package.json').version")"
-          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "${V#v}" --notes "Study Hub ${V#v}" --target "$GITHUB_SHA"
+          if gh release view "$V" >/dev/null 2>&1; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.ref_type }}" = "tag" ]; then
+              echo "build=true" >> "$GITHUB_OUTPUT"; echo "$V exists, rebuilding it"
+            else
+              echo "build=false" >> "$GITHUB_OUTPUT"; echo "$V is already released, nothing to do"
+            fi
+          else
+            gh release create "$V" --title "${V#v}" --notes "Study Hub ${V#v}" --target "$GITHUB_SHA"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     needs: prepare
+    if: needs.prepare.outputs.build == 'true'
     strategy:
       fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+      MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +61,23 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npx vite build
+      # Optional: sign every version with the same self-signed certificate (like LyricWall), so macOS
+      # remembers Study Hub's Music/Spotify permission across updates. Skipped if the secret isn't set,
+      # and the app is signed ad-hoc instead.
+      - name: Load the Mac signing certificate
+        if: runner.os == 'macOS' && env.MAC_CERT_P12 != ''
+        run: |
+          KC="$RUNNER_TEMP/studyhub.keychain-db"; KP="$(openssl rand -hex 12)"
+          security create-keychain -p "$KP" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KP" "$KC"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          ID="$(security find-identity -p codesigning "$KC" | grep -m1 -oE '[0-9A-F]{40}')"
+          echo "STUDYHUB_SIGN_IDENTITY=$ID" >> "$GITHUB_ENV"
       - name: Build + upload to the release
         run: npx electron-builder --publish always
         env:

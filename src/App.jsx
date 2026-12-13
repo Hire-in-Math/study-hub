@@ -9,6 +9,7 @@ import { LibraryDrawer, WallpaperDrawer } from './components/Drawers'
 import { LayoutsDrawer, SettingsDrawer } from './components/Panels'
 import { LyricFocus, WidgetSettingsModal } from './components/Overlays'
 import UnsavedPrompt from './components/UnsavedPrompt'
+import { UpdateNotice } from './components/Updates'
 import IdleScreen, { useIdleMode } from './components/IdleScreen'
 import { useActivityEngine } from './lib/activity'
 import { RoamingPet } from './pets/Pet'
@@ -160,6 +161,7 @@ export default function App() {
         window.hub?.control?.(k === 'next' ? 'next' : np?.isPlaying ? 'pause' : 'play')
       }
       else if (k === 'fullscreen') toggleFullscreen()
+      else if (k === 'updates') s.setDrawer('settings')
     }
     const onKey = (e) => {
       if (isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
@@ -212,6 +214,7 @@ export default function App() {
       <LyricFocus />
       <IdleScreen />
       <UnsavedPrompt />
+      {isApp && !idleMode && <UpdateNotice />}
       <Toast />
     </div>
   )

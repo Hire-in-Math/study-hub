@@ -8,6 +8,7 @@ import { PetSprite } from '../pets/Pet'
 import { PetPicker } from '../widgets/Companion'
 import { gridRects } from './Grid'
 import { Drawer } from './Drawers'
+import { UpdateSettings } from './Updates'
 import { FieldRow, Section, Segmented, Slider, Swatches, Toggle } from './ui'
 
 // ---------- thumbnails ----------
@@ -344,6 +345,7 @@ function DisplaySettings() {
       <Toggle id="app-fs" label="Open in fullscreen" checked={!!prefs.launchFullscreen} onChange={async (v) => { await window.hub.setPref('launchFullscreen', v); load() }} />
       <Toggle id="app-login" label="Open when I log in" checked={!!prefs.openAtLogin} onChange={async (v) => { await window.hub.setPref('openAtLogin', v); load() }} />
       <Toggle id="app-top" label="Keep above other windows" checked={!!prefs.onTop} onChange={async (v) => { await window.hub.setPref('onTop', v); load() }} />
+      <UpdateSettings />
     </Section>
   )
 }

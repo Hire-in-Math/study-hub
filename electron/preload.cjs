@@ -30,6 +30,12 @@ contextBridge.exposeInMainWorld('hub', {
   claudeConnect: inv('claudeConnect'),
   hookSnippet: inv('hookSnippet'),
   copyText: inv('copyText'),
+  // updates
+  appInfo: inv('appInfo'),
+  updateStatus: inv('updateStatus'),
+  checkUpdates: inv('checkUpdates'),
+  installUpdate: inv('installUpdate'),
+  onUpdate: listen('update'),
   // window + displays
   toggleFullscreen: inv('toggleFullscreen'),
   isFullscreen: inv('isFullscreen'),

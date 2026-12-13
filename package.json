@@ -1,6 +1,11 @@
 {
   "name": "study-hub",
-  "version": "2.1.0",
+  "version": "2.1.1",
+  "description": "A customizable second-monitor study hub with synced lyrics, pixel pets, idle mode and live wallpapers",
+  "author": "Nihal Hiremath",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,6 +16,9 @@
     "dist:win": "vite build && electron-builder --win",
     "bridge": "node bridge/now-playing-bridge.mjs",
     "build:site": "node scripts/build-site.mjs && vite build --outDir site/app --emptyOutDir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
     "@dnd-kit/core": "^6.1.0",
@@ -54,11 +62,6 @@
     "vite-plugin-singlefile": "^2.0.3",
     "zustand": "^4.5.5"
   },
-  "private": true,
-  "type": "module",
-  "description": "A customizable second-monitor study hub with synced lyrics, pixel pets, idle mode and live wallpapers",
-  "author": "Nihal Hiremath",
-  "main": "electron/main.cjs",
   "build": {
     "appId": "com.studyhub.app",
     "productName": "Study Hub",

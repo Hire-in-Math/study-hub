@@ -4,6 +4,7 @@ const path = require('path')
 const fs = require('fs')
 const LW = require('./music.cjs')
 const Activity = require('./activity.cjs')
+const Updater = require('./updater.cjs')
 
 const isMac = process.platform === 'darwin'
 const ROOT = path.join(__dirname, '..')
@@ -83,8 +84,8 @@ function buildMenu() {
   const hub = (action) => () => send('menu', action)
   const displays = displayList()
   const template = [
-    ...(isMac ? [{ label: 'Study Hub', submenu: [{ role: 'about' }, { type: 'separator' }, { label: 'Customize…', accelerator: 'Cmd+,', click: hub('settings') }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }, { role: 'quit' }] }]
-      : [{ label: 'File', submenu: [{ label: 'Customize…', accelerator: 'Ctrl+,', click: hub('settings') }, { type: 'separator' }, { role: 'quit', label: 'Quit Study Hub' }] }]),
+    ...(isMac ? [{ label: 'Study Hub', submenu: [{ role: 'about' }, { label: 'Check for Updates…', click: () => { Updater.check(true); send('menu', 'updates') } }, { type: 'separator' }, { label: 'Customize…', accelerator: 'Cmd+,', click: hub('settings') }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }, { role: 'quit' }] }]
+      : [{ label: 'File', submenu: [{ label: 'Customize…', accelerator: 'Ctrl+,', click: hub('settings') }, { label: 'Check for Updates…', click: () => { Updater.check(true); send('menu', 'updates') } }, { type: 'separator' }, { role: 'quit', label: 'Quit Study Hub' }] }]),
     { role: 'editMenu' },
     { label: 'View', submenu: [
       { label: 'Edit Layout', accelerator: 'CmdOrCtrl+E', click: hub('edit') },
@@ -140,6 +141,12 @@ h('setPref', (_e, k, v) => {
   return true
 })
 
+// ---------- IPC: updates ----------
+h('appInfo', () => ({ version: app.getVersion(), platform: process.platform, packaged: app.isPackaged }))
+h('updateStatus', () => Updater.status())
+h('checkUpdates', () => { Updater.check(true); return true })
+h('installUpdate', () => Updater.install())
+
 // ---------- IPC: activity + idle ----------
 h('systemIdle', () => powerMonitor.getSystemIdleTime())
 h('activity', () => ({ items: Activity.list(), server: Activity.serverState(), port: Activity.PORT }))
@@ -174,6 +181,7 @@ else {
     Activity.onChange((items) => send('activity', { items, server: Activity.serverState(), port: Activity.PORT }))
     Activity.onFinish(notifyFinished)
     Activity.start()
+    Updater.init((st) => send('update', st))
     createWindow()
     buildMenu()
     const changed = () => { send('displays', displayList()); buildMenu() }

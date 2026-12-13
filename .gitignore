@@ -4,3 +4,4 @@ dist-single
 release
 site/app
 .DS_Store
+release/

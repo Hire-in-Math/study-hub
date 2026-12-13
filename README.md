@@ -22,7 +22,11 @@ npm run dist:win     # on Windows → release/Study-Hub-Windows-Setup.exe
 
 First launch of a self-built app: right-click Study Hub → Open (macOS asks once because it isn't notarized).
 
-Or push the repo to GitHub and run **Actions › Release** (or push a tag like `v2.0.0`). It builds the Mac and Windows apps on GitHub's machines and attaches them to a release, exactly like LyricWall's release workflow.
+### Releasing an update
+
+Bump `"version"` in `package.json` and push to `main`. The **Release** workflow notices the new version, builds the Mac and Windows apps on GitHub's machines and publishes them as a GitHub release. Installed copies check for updates when they open and every few hours, download the new version and ask to restart (Customize › Desktop app › Updates, or the pill at the top). You can still run **Actions › Release** by hand to rebuild a version.
+
+Optional: add `MAC_CERT_P12` and `MAC_CERT_PASSWORD` repo secrets (LyricWall's self-signed certificate works) so every Mac version is signed the same way and macOS keeps the Music/Spotify permission across updates.
 
 ### In the app
 
